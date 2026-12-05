@@ -1,0 +1,103 @@
+{
+  "expo": {
+    "name": "سكينة",
+    "slug": "sakeenah",
+    "scheme": "sakeenah",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sakeenah.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "نستخدم موقعك على جهازك لحساب مواقيت الصلاة واتجاه القبلة، وعند طلبك للبحث عن المساجد القريبة.",
+        "CFBundleAllowMixedLocalizations": true
+      },
+      "entitlements": {
+        "com.apple.security.application-groups": [
+          "group.com.sakeenah.app"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.sakeenah.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#EEF2EA",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "extra": {
+      "supportsRTL": true,
+      "forcesRTL": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#F6F3EC",
+          "dark": {
+            "backgroundColor": "#141A17"
+          }
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "نستخدم موقعك على جهازك لحساب مواقيت الصلاة واتجاه القبلة، وعند طلبك للبحث عن المساجد القريبة."
+        }
+      ],
+      "expo-notifications",
+      "@bacons/apple-targets",
+      [
+        "react-native-android-widget",
+        {
+          "fonts": [
+            "./node_modules/@expo-google-fonts/ibm-plex-sans-arabic/400Regular/IBMPlexSansArabic_400Regular.ttf",
+            "./node_modules/@expo-google-fonts/ibm-plex-sans-arabic/700Bold/IBMPlexSansArabic_700Bold.ttf"
+          ],
+          "widgets": [
+            {
+              "name": "Sakeenah",
+              "label": "سكينة — الصلاة القادمة",
+              "description": "الصلاة القادمة ومواقيت اليوم وذكر",
+              "minWidth": "110dp",
+              "minHeight": "110dp",
+              "targetCellWidth": 2,
+              "targetCellHeight": 2,
+              "maxResizeWidth": "420dp",
+              "maxResizeHeight": "220dp",
+              "resizeMode": "horizontal|vertical",
+              "widgetCategory": "home_screen|keyguard",
+              "updatePeriodMillis": 1800000
+            }
+          ]
+        }
+      ],
+      "expo-dev-client"
+    ]
+  }
+}

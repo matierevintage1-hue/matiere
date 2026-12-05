@@ -1,0 +1,122 @@
+import { Coordinates, Qibla } from 'adhan';
+import * as Location from 'expo-location';
+import React, { useEffect, useRef, useState } from 'react';
+import { Platform, View } from 'react-native';
+import Svg, { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { AppText, Button, Card, Screen } from '@/components/ui';
+import { success } from '@/lib/haptics';
+import { distanceKm, KAABA, locateMe } from '@/lib/location';
+import { FALLBACK_LOCATION } from '@/lib/prayerTimes';
+import { useStore } from '@/storage/store';
+import { FONTS, space, useTheme } from '@/theme';
+
+const S = 300;
+const MID = S / 2;
+
+export default function QiblaScreen() {
+  const t = useTheme();
+  const { settings, updateSettings } = useStore();
+  const loc = settings.location ?? FALLBACK_LOCATION;
+  const qibla = Qibla(new Coordinates(loc.latitude, loc.longitude));
+  const km = Math.round(distanceKm(loc.latitude, loc.longitude, KAABA.latitude, KAABA.longitude));
+  const [heading, setHeading] = useState<number | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const wasAligned = useRef(false);
+
+  useEffect(() => {
+    if (Platform.OS === 'web') return;
+    let sub: Location.LocationSubscription | undefined;
+    (async () => {
+      const perm = await Location.requestForegroundPermissionsAsync();
+      if (!perm.granted) return setError('نحتاج إذن الموقع لتشغيل البوصلة.');
+      sub = await Location.watchHeadingAsync(h => setHeading(h.trueHeading >= 0 ? h.trueHeading : h.magHeading));
+    })().catch(() => setError('البوصلة غير متوفرة في هذا الجهاز.'));
+    return () => sub?.remove();
+  }, []);
+
+  const diff = heading == null ? null : ((qibla - heading + 540) % 360) - 180;
+  const aligned = diff != null && Math.abs(diff) < 5;
+  useEffect(() => {
+    if (aligned && !wasAligned.current) success(settings.haptics);
+    wasAligned.current = aligned;
+  }, [aligned, settings.haptics]);
+
+  const dialRotation = heading == null ? 0 : -heading;
+
+  return (
+    <Screen title="القبلة" back contentStyle={{ alignItems: 'center' }}>
+      {settings.location ? (
+        <AppText variant="caption" center>{loc.label ?? ''} · المسافة إلى مكة {km.toLocaleString('en')} كم</AppText>
+      ) : (
+        <AppText variant="caption" center color={t.sand}>حدّد موقعك من زر «تحديث موقعي» لتظهر القبلة بدقة</AppText>
+      )}
+
+      <View style={{ width: S, height: S, marginVertical: space.xl }}>
+        <Svg width={S} height={S}>
+          <G transform={`rotate(${dialRotation} ${MID} ${MID})`}>
+            <Circle cx={MID} cy={MID} r={MID - 6} fill={t.surface} stroke={aligned ? t.primary : t.border} strokeWidth={aligned ? 4 : 1.5} />
+            {Array.from({ length: 72 }, (_, i) => (
+              <Line
+                key={i}
+                x1={MID}
+                y1={14}
+                x2={MID}
+                y2={i % 18 === 0 ? 30 : i % 2 === 0 ? 22 : 18}
+                stroke={i % 18 === 0 ? t.text : t.muted}
+                strokeWidth={i % 18 === 0 ? 2 : 1}
+                transform={`rotate(${i * 5} ${MID} ${MID})`}
+              />
+            ))}
+            {([['شمال', 0], ['شرق', 90], ['جنوب', 180], ['غرب', 270]] as const).map(([l, a]) => {
+              // نص أفقي دائمًا: نحسب موضعه ونلغي دوران القرص عنه
+              const rad = (a * Math.PI) / 180;
+              const x = MID + Math.sin(rad) * (MID - 52);
+              const y = MID - Math.cos(rad) * (MID - 52) + 5;
+              return (
+                <SvgText key={l} x={x} y={y} fill={a === 0 ? t.sand : t.muted} fontSize={14} fontFamily={FONTS.bold} textAnchor="middle" transform={`rotate(${-dialRotation} ${x} ${y - 5})`}>
+                  {l}
+                </SvgText>
+              );
+            })}
+            {/* اتجاه القبلة */}
+            <G transform={`rotate(${qibla} ${MID} ${MID})`}>
+              <Line x1={MID} y1={MID} x2={MID} y2={70} stroke={t.primary} strokeWidth={4} strokeLinecap="round" />
+              <Rect x={MID - 13} y={50} width={26} height={26} rx={3} fill="#1E1E1E" stroke={t.sand} strokeWidth={2} />
+              <Rect x={MID - 13} y={56} width={26} height={4} fill={t.sand} />
+            </G>
+          </G>
+          {/* مؤشر الجهاز الثابت */}
+          <Path d={`M${MID} 2 l9 14 h-18 z`} fill={aligned ? t.primary : t.text} />
+          <Circle cx={MID} cy={MID} r={7} fill={t.sand} />
+        </Svg>
+      </View>
+
+      {heading == null ? (
+        <Card style={{ alignSelf: 'stretch' }}>
+          <AppText center variant="label">القبلة على بُعد {Math.round(qibla)}° من الشمال</AppText>
+          <AppText center variant="caption">
+            {error ?? (Platform.OS === 'web' ? 'البوصلة تعمل على الجوال فقط.' : 'جاري تشغيل البوصلة… حرّك جوالك على شكل ٨ للمعايرة.')}
+          </AppText>
+        </Card>
+      ) : (
+        <View style={{ alignItems: 'center' }}>
+          <AppText variant="title" color={aligned ? t.primary : t.text}>{aligned ? 'أنت باتجاه القبلة' : `${Math.abs(Math.round(diff!))}°`}</AppText>
+          <AppText variant="caption">{aligned ? 'تقبّل الله' : diff! > 0 ? 'استدر يمينًا' : 'استدر يسارًا'}</AppText>
+        </View>
+      )}
+
+      <Button
+        kind="ghost"
+        title="تحديث موقعي"
+        icon="location"
+        style={{ marginTop: space.lg }}
+        onPress={async () => {
+          const r = await locateMe();
+          if (r.ok) updateSettings({ location: r.location });
+          else setError(r.error);
+        }}
+      />
+      <AppText variant="caption" center style={{ marginTop: space.sm }}>ضع الجوال مستويًا وبعيدًا عن المعادن والمغناطيس.</AppText>
+    </Screen>
+  );
+}

@@ -1,27 +1,52 @@
 {
   "name": "sakeenah",
   "version": "1.0.0",
-  "private": true,
-  "type": "module",
-  "description": "سكينة — تطبيق ديني: مواقيت الصلاة، القبلة، القرآن، الأذكار، السبحة، المساجد القريبة",
-  "scripts": {
-    "prepare-web": "node scripts/prepare-web.mjs",
-    "sync": "npm run prepare-web && npx cap sync",
-    "serve": "npm run prepare-web && npx http-server www -p 8080 -c-1",
-    "wallet": "node wallet/build-passes.mjs"
-  },
+  "main": "index.ts",
   "dependencies": {
-    "@capacitor/android": "^9.1.0",
-    "@capacitor/core": "^9.1.0",
-    "@capacitor/haptics": "^9.0.0",
-    "@capacitor/ios": "^9.1.0",
-    "@capacitor/local-notifications": "^9.0.0",
-    "@fontsource/amiri-quran": "^5.3.0",
-    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@bacons/apple-targets": "^5.0.0",
+    "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
+    "@expo-google-fonts/scheherazade-new": "^0.4.3",
+    "@react-native-async-storage/async-storage": "2.2.0",
     "adhan": "^4.4.6",
-    "quran-json": "^3.1.2"
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.22",
+    "expo-file-system": "~58.0.16",
+    "expo-font": "~58.0.12",
+    "expo-haptics": "~58.0.8",
+    "expo-linking": "~58.0.17",
+    "expo-localization": "~58.0.5",
+    "expo-location": "~58.0.24",
+    "expo-notifications": "~58.1.11",
+    "expo-router": "~58.0.34",
+    "expo-sensors": "~58.0.5",
+    "expo-sharing": "~58.0.24",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "quran-json": "^3.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-android-widget": "^0.26.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.1.0"
-  }
+    "@types/react": "~19.3.0",
+    "passkit-generator": "^3.7.0",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "wallet:apple": "node wallet/build-apple.mjs",
+    "wallet:google": "node wallet/build-google.mjs"
+  },
+  "private": true
 }
