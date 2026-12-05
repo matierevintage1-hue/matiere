@@ -1,0 +1,4 @@
+node_modules/
+www/
+wallet/certs/
+wallet/out/
