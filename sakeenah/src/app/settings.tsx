@@ -343,6 +343,27 @@ export default function SettingsScreen() {
           value={settings.theme}
           onChange={v => updateSettings({ theme: v })}
         />
+        <AppText variant="caption" style={{ marginTop: space.md, marginBottom: 6 }}>{tr('لون التطبيق', 'App color')}</AppText>
+        <Row gap={space.sm}>
+          {([
+            { v: 'green', l: tr('أخضر', 'Green'), c: '#1E9E5A' },
+            { v: 'pink', l: tr('أبيض ووردي', 'White & pink'), c: '#D1538A' },
+          ] as const).map(o => {
+            const on = (settings.color ?? 'green') === o.v;
+            return (
+              <Pressable
+                key={o.v}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: on }}
+                onPress={() => updateSettings({ color: o.v })}
+                style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.sm, padding: space.md, borderRadius: radius.md, backgroundColor: t.surface, borderWidth: 1.5, borderColor: on ? t.primary : 'transparent' }}
+              >
+                <View style={{ width: 22, height: 22, borderRadius: 11, backgroundColor: o.c, borderWidth: 3, borderColor: '#FFFFFF' }} />
+                <AppText variant="label" color={on ? t.primary : t.text}>{o.l}</AppText>
+              </Pressable>
+            );
+          })}
+        </Row>
       </Section>
 
       {/* البيانات */}

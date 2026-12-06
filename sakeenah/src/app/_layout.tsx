@@ -48,7 +48,7 @@ function Themed({ fontsLoaded }: { fontsLoaded: boolean }) {
   setLang(lang);
   applyDocumentLang(lang);
   return (
-    <ThemeProvider pref={settings.theme}>
+    <ThemeProvider pref={settings.theme} color={settings.color ?? 'green'}>
       <View key={lang} style={{ flex: 1, direction: lang === 'en' ? 'ltr' : 'rtl' }}>
         <AppStack />
         <NotificationBridge />

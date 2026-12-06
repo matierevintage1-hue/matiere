@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useMemo } from 'react';
 import { Platform, useColorScheme } from 'react-native';
-import type { ThemePref } from '@/models/types';
+import type { ColorTheme, ThemePref } from '@/models/types';
 
 export interface Palette {
   scheme: 'light' | 'dark';
@@ -71,6 +71,43 @@ const dark: Palette = {
   shadow: '#000000',
 };
 
+// أبيض ووردي — وردي هادئ، ليس أحمر
+const pinkLight: Palette = {
+  ...light,
+  bg: '#FFFFFF',
+  surface: '#FBF5F8',
+  surfaceAlt: '#F4EAEF',
+  border: '#F1E4EA',
+  text: '#2B1F25',
+  muted: '#8C7A83',
+  primary: '#D1538A',
+  primarySoft: '#FCE9F1',
+  onPrimary: '#FFFFFF',
+  sand: '#B0708D',
+  sandSoft: '#FBF5F8',
+  accent: { ...light.accent, green: '#D1538A' },
+  accentSoft: { ...light.accentSoft, green: '#FCE9F1' },
+  hero: ['#FCE9F1', '#FCE9F1'],
+};
+
+const pinkDark: Palette = {
+  ...dark,
+  bg: '#141012',
+  surface: '#1F181C',
+  surfaceAlt: '#2A2126',
+  border: '#2F252A',
+  text: '#F3EAEF',
+  muted: '#A6959E',
+  primary: '#F08DB8',
+  primarySoft: '#3A1F2D',
+  onPrimary: '#2B0E1B',
+  sand: '#D9A3BC',
+  sandSoft: '#1F181C',
+  accent: { ...dark.accent, green: '#F08DB8' },
+  accentSoft: { ...dark.accentSoft, green: '#3A1F2D' },
+  hero: ['#3A1F2D', '#3A1F2D'],
+};
+
 /** خط النظام: SF على آيفون، وخط أندرويد الافتراضي، وخط الجهاز في المتصفح */
 const SYSTEM = Platform.select<string | undefined>({
   web: '-apple-system, BlinkMacSystemFont, "SF Arabic", "SF Pro Text", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif',
@@ -100,12 +137,13 @@ export const font = (k: keyof typeof FONTS) => ({ fontFamily: FONTS[k], fontWeig
 
 const ThemeContext = createContext<Palette>(light);
 
-export function ThemeProvider({ pref, children }: { pref: ThemePref; children: React.ReactNode }) {
+export function ThemeProvider({ pref, color = 'green', children }: { pref: ThemePref; color?: ColorTheme; children: React.ReactNode }) {
   const system = useColorScheme();
   const palette = useMemo(() => {
     const scheme = pref === 'system' ? (system === 'dark' ? 'dark' : 'light') : pref;
+    if (color === 'pink') return scheme === 'dark' ? pinkDark : pinkLight;
     return scheme === 'dark' ? dark : light;
-  }, [pref, system]);
+  }, [pref, color, system]);
   return <ThemeContext.Provider value={palette}>{children}</ThemeContext.Provider>;
 }
 

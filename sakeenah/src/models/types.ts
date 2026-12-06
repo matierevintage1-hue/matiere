@@ -55,6 +55,7 @@ export type CalcMethodId =
   | 'NorthAmerica';
 
 export type ThemePref = 'system' | 'light' | 'dark';
+export type ColorTheme = 'green' | 'pink';
 
 export interface SavedLocation {
   latitude: number;
@@ -70,6 +71,8 @@ export interface Settings {
   asrHanafi: boolean;
   location?: SavedLocation;
   theme: ThemePref;
+  /** لون التطبيق */
+  color?: ColorTheme;
   /** لغة الواجهة */
   lang: 'ar' | 'en';
   /** إشعار النية: كم دقيقة بعد الفجر */
