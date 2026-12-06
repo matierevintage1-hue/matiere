@@ -47,6 +47,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "pwa": "rm -rf dist-pwa && WEB_BASE=/matiere/sakeenah expo export --platform web --output-dir dist-pwa && python3 scripts/build-pwa.py dist-pwa /matiere/sakeenah",
     "wallet:apple": "node wallet/build-apple.mjs",
     "wallet:google": "node wallet/build-google.mjs"
   },

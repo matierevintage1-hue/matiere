@@ -43,3 +43,4 @@ yarn-error.*
 # wallet secrets & output
 wallet/certs/
 wallet/out/
+/dist-pwa
