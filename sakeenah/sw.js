@@ -1,6 +1,6 @@
 // سكينة — يعمل بدون إنترنت: يخزّن ملفات التطبيق، ويحدّثها عند توفر الشبكة
-const CACHE = 'sakeenah-8c3cb3a8d6';
-const PRECACHE = ["/matiere/sakeenah/", "/matiere/sakeenah/_expo/static/js/web/index-fd43664b14c5895c976e68bd7011ecfe.js", "/matiere/sakeenah/manifest.webmanifest", "/matiere/sakeenah/icon-192.png", "/matiere/sakeenah/apple-touch-icon.png", "/matiere/sakeenah/assets/node_modules/@expo-google-fonts/scheherazade-new/400Regular/ScheherazadeNew_400Regular.ff9314a3c6786c7df527c1c4df54a650.ttf"];
+const CACHE = 'sakeenah-96a3371cde';
+const PRECACHE = ["/matiere/sakeenah/", "/matiere/sakeenah/_expo/static/js/web/index-e2f79f2f9d2a0aad2cfae4f7cbbe6fb2.js", "/matiere/sakeenah/manifest.webmanifest", "/matiere/sakeenah/icon-192.png", "/matiere/sakeenah/apple-touch-icon.png", "/matiere/sakeenah/assets/node_modules/@expo-google-fonts/scheherazade-new/400Regular/ScheherazadeNew_400Regular.ff9314a3c6786c7df527c1c4df54a650.ttf"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(PRECACHE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('sakeenah-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
