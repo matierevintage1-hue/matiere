@@ -45,7 +45,7 @@ const PATHS: Record<string, string[]> = {
 
 };
 
-export function Icon({ name, size = 22, color, strokeWidth = 2 }: { name: string; size?: number; color?: string; strokeWidth?: number }) {
+export function Icon({ name, size = 20, color, strokeWidth = 1.8 }: { name: string; size?: number; color?: string; strokeWidth?: number }) {
   const t = useTheme();
   const c = color ?? t.text;
   const paths = PATHS[name] ?? PATHS.sparkle;

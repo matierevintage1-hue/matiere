@@ -9,7 +9,7 @@ import { PRAYER_NAMES } from '@/lib/prayerTimes';
 import { PRAYER_KEYS, type PrayerKey } from '@/models/types';
 import { space, useTheme } from '@/theme';
 
-const H = 110;
+const H = 76;
 
 /**
  * لوحة اليوم: مثل لوحة مواقيت المسجد — مسار الشمس فوق الأفق، والصلوات الخمس أعمدةً تحته.
@@ -28,8 +28,8 @@ export function DayBoard({ times, now, next, top }: { times: DayPrayerTimes; now
   const t1 = times.isha.getTime() + 18e5;
   const rise = times.sunrise.getTime();
   const set = times.maghrib.getTime();
-  const horizon = H - 14;
-  const amp = H - 26;
+  const horizon = H - 10;
+  const amp = H - 20;
   const xOf = (ms: number) => {
     const f = (ms - t0) / (t1 - t0);
     const x = 10 + f * (w - 20);
@@ -52,15 +52,15 @@ export function DayBoard({ times, now, next, top }: { times: DayPrayerTimes; now
   const n = Math.min(Math.max(now.getTime(), t0), t1);
 
   return (
-    <View style={{ backgroundColor: t.hero[0], paddingHorizontal: space.lg, paddingBottom: space.lg, borderBottomLeftRadius: 32, borderBottomRightRadius: 32 }}>
+    <View style={{ backgroundColor: t.hero[0], paddingHorizontal: space.lg, paddingBottom: space.lg, borderBottomLeftRadius: 24, borderBottomRightRadius: 24 }}>
       {top}
-      <AppText variant="caption" color={FAINT} style={{ marginTop: space.xl }}>
+      <AppText variant="caption" color={FAINT} style={{ marginTop: space.md }}>
         {next ? tr('الصلاة القادمة', 'Next prayer') : tr('فجر الغد', "Tomorrow's Fajr")}
       </AppText>
       <Row style={{ justifyContent: 'space-between', alignItems: 'flex-end' }}>
-        <AppText variant="title" color={WHITE} style={{ fontSize: 40, lineHeight: 54 }}>{PRAYER_NAMES[target]}</AppText>
-        <View style={{ alignItems: isEn() ? 'flex-end' : 'flex-start', paddingBottom: 10 }}>
-          <AppText variant="heading" color={LINE} style={{ fontSize: 20, lineHeight: 28 }}>{formatTime(targetTime)}</AppText>
+        <AppText variant="title" color={WHITE} style={{ fontSize: 28, lineHeight: 38 }}>{PRAYER_NAMES[target]}</AppText>
+        <View style={{ alignItems: isEn() ? 'flex-end' : 'flex-start', paddingBottom: 6 }}>
+          <AppText variant="heading" color={LINE} style={{ fontSize: 16, lineHeight: 22 }}>{formatTime(targetTime)}</AppText>
           <AppText variant="caption" color={FAINT}>{tr('بعد ', 'in ')}{durationText(targetTime.getTime() - now.getTime())}</AppText>
         </View>
       </Row>
@@ -76,8 +76,8 @@ export function DayBoard({ times, now, next, top }: { times: DayPrayerTimes; now
               const isNext = k === next;
               return <Circle key={k} cx={xOf(ms)} cy={yOf(ms)} r={isNext ? 5 : 3.5} fill={isNext ? t.accent.sun : ms <= now.getTime() ? LINE : t.hero[0]} stroke={isNext ? t.accent.sun : LINE} strokeWidth={1.5} />;
             })}
-            <Circle cx={xOf(n)} cy={yOf(n)} r={14} fill={t.accent.sun} opacity={0.22} />
-            <Circle cx={xOf(n)} cy={yOf(n)} r={7} fill={t.accent.sun} />
+            <Circle cx={xOf(n)} cy={yOf(n)} r={11} fill={t.accent.sun} opacity={0.22} />
+            <Circle cx={xOf(n)} cy={yOf(n)} r={5.5} fill={t.accent.sun} />
           </Svg>
         ) : null}
       </View>
@@ -87,9 +87,9 @@ export function DayBoard({ times, now, next, top }: { times: DayPrayerTimes; now
         {PRAYER_KEYS.map(k => {
           const on = k === next;
           return (
-            <View key={k} style={{ flex: 1, alignItems: 'center', paddingVertical: 10, gap: 2, borderRadius: 16, backgroundColor: on ? t.bg : 'transparent' }}>
+            <View key={k} style={{ flex: 1, alignItems: 'center', paddingVertical: 6, gap: 0, borderRadius: 12, backgroundColor: on ? t.bg : 'transparent' }}>
               <AppText variant="caption" weight={on ? 'bold' : 'medium'} color={on ? t.primary : WHITE}>{PRAYER_NAMES[k]}</AppText>
-              <AppText variant="caption" color={on ? t.primary : FAINT} style={{ fontSize: 12 }}>{formatTime(times[k])}</AppText>
+              <AppText variant="caption" color={on ? t.primary : FAINT} style={{ fontSize: 11 }}>{formatTime(times[k])}</AppText>
             </View>
           );
         })}

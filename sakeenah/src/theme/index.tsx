@@ -91,7 +91,7 @@ export const WEIGHTS: Record<keyof typeof FONTS, '400' | '500' | '600' | '700'> 
   medium: '500',
   bold: '600',
   display: '600',
-  displayHeavy: '700',
+  displayHeavy: '600',
   quran: '400',
 };
 
@@ -111,6 +111,6 @@ export function ThemeProvider({ pref, children }: { pref: ThemePref; children: R
 
 export const useTheme = () => useContext(ThemeContext);
 
-export const space = { xs: 4, sm: 8, md: 14, lg: 20, xl: 28, xxl: 40 };
-export const radius = { sm: 12, md: 16, lg: 22, pill: 999 };
+export const space = { xs: 4, sm: 6, md: 10, lg: 16, xl: 20, xxl: 28 };
+export const radius = { sm: 10, md: 12, lg: 16, pill: 999 };
 

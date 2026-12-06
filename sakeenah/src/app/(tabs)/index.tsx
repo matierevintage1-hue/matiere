@@ -96,9 +96,9 @@ export default function TodayScreen() {
             key={x.href}
             onPress={() => router.push(x.href as never)}
             accessibilityRole="button"
-            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.lg, borderRadius: radius.lg, backgroundColor: t.surface }}
+            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.md, borderRadius: radius.lg, backgroundColor: t.surface }}
           >
-            <IconBadge name={x.icon} size={36} />
+            <IconBadge name={x.icon} size={30} />
             <AppText variant="caption" weight="medium">{x.label}</AppText>
           </PressableScale>
         ))}
@@ -192,7 +192,7 @@ export default function TodayScreen() {
 function QuickToggles() {
   const t = useTheme();
   const { settings, updateSettings } = useStore();
-  const btn = { width: 40, height: 40, borderRadius: 20, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.bg };
+  const btn = { width: 32, height: 32, borderRadius: 16, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.bg };
   return (
     <Row gap={6}>
       <PressableScale

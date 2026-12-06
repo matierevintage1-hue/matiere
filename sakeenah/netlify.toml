@@ -1,0 +1,4 @@
+# نسخة الويب الجاهزة (PWA) في مجلد site — بدون أمر بناء
+[build]
+  publish = "site"
+  command = ""
