@@ -20,6 +20,8 @@ struct Snapshot: Codable {
   let adhkarMorning: Bool
   let adhkarEvening: Bool
   let place: String
+  /** لغة التطبيق: ar | en (قد تغيب في اللقطات القديمة) */
+  let lang: String?
 
   func next(after now: Date) -> WPrayer? { prayers.first { $0.date > now } }
 
@@ -47,9 +49,14 @@ func loadSnapshot() -> Snapshot? {
   return try? JSONDecoder().decode(Snapshot.self, from: d)
 }
 
+/** لغة الواجهة كما حفظها التطبيق */
+var isEnglish: Bool { loadSnapshot()?.lang == "en" }
+/** نص بحسب لغة التطبيق */
+func L(_ ar: String, _ en: String) -> String { isEnglish ? en : ar }
+
 func timeText(_ d: Date) -> String {
   let f = DateFormatter()
-  f.locale = Locale(identifier: "ar")
+  f.locale = Locale(identifier: isEnglish ? "en_US_POSIX" : "ar")
   f.calendar = Calendar(identifier: .gregorian)
   f.dateFormat = "h:mm"
   return f.string(from: d)

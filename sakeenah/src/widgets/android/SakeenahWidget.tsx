@@ -22,14 +22,14 @@ function View({ s, wide, c }: { s: WidgetSnapshot; wide: boolean; c: typeof LIGH
       style={{ height: 'match_parent', width: 'match_parent', backgroundColor: c.bg, borderRadius: 22, padding: 14, flexDirection: 'column', justifyContent: 'space-between' }}
     >
       <FlexWidget style={{ width: 'match_parent', flexDirection: 'column', alignItems: 'flex-end' }}>
-        <TextWidget text={`سكينة · ${s.hijri}`} style={{ fontSize: 11, color: c.muted, fontFamily: FONT, textAlign: 'right' }} />
+        <TextWidget text={`${s.lang === 'en' ? 'Sakeenah' : 'سكينة'} · ${s.hijri}`} style={{ fontSize: 11, color: c.muted, fontFamily: FONT, textAlign: s.lang === 'en' ? 'left' : 'right' }} />
         {next ? (
           <>
-            <TextWidget text="الصلاة القادمة" style={{ fontSize: 12, color: c.primary, fontFamily: FONT, textAlign: 'right' }} />
-            <TextWidget text={`${next.n} ${formatTime(new Date(next.t))}`} style={{ fontSize: wide ? 22 : 18, color: c.text, fontFamily: BOLD, textAlign: 'right' }} />
+            <TextWidget text={s.lang === 'en' ? 'Next prayer' : 'الصلاة القادمة'} style={{ fontSize: 12, color: c.primary, fontFamily: FONT, textAlign: s.lang === 'en' ? 'left' : 'right' }} />
+            <TextWidget text={`${next.n} ${formatTime(new Date(next.t))}`} style={{ fontSize: wide ? 22 : 18, color: c.text, fontFamily: BOLD, textAlign: s.lang === 'en' ? 'left' : 'right' }} />
           </>
         ) : (
-          <TextWidget text="افتح التطبيق لتحديث المواقيت" style={{ fontSize: 13, color: c.text, fontFamily: FONT, textAlign: 'right' }} />
+          <TextWidget text={s.lang === 'en' ? 'Open the app to update prayer times' : 'افتح التطبيق لتحديث المواقيت'} style={{ fontSize: 13, color: c.text, fontFamily: FONT, textAlign: s.lang === 'en' ? 'left' : 'right' }} />
         )}
       </FlexWidget>
 
@@ -38,13 +38,13 @@ function View({ s, wide, c }: { s: WidgetSnapshot; wide: boolean; c: typeof LIGH
           {[...today].reverse().map(p => (
             <FlexWidget key={p.k} style={{ flexDirection: 'column', alignItems: 'center', backgroundColor: next?.k === p.k && next.t === p.t ? c.chip : c.bg, borderRadius: 10, padding: 4 }}>
               <TextWidget text={p.n} style={{ fontSize: 11, color: c.muted, fontFamily: FONT }} />
-              <TextWidget text={formatTime(new Date(p.t)).replace(/ [صم]$/, '')} style={{ fontSize: 12, color: c.text, fontFamily: BOLD }} />
+              <TextWidget text={formatTime(new Date(p.t)).replace(/ ([صم]|AM|PM)$/, '')} style={{ fontSize: 12, color: c.text, fontFamily: BOLD }} />
             </FlexWidget>
           ))}
         </FlexWidget>
       ) : null}
 
-      <TextWidget text={dhikrForHour()} maxLines={1} truncate="END" style={{ width: 'match_parent', fontSize: 13, color: c.sand, fontFamily: FONT, textAlign: 'right' }} />
+      <TextWidget text={dhikrForHour()} maxLines={1} truncate="END" style={{ width: 'match_parent', fontSize: 13, color: c.sand, fontFamily: FONT, textAlign: s.lang === 'en' ? 'left' : 'right' }} />
     </FlexWidget>
   );
 }

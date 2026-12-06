@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Icon } from '@/components/Icon';
@@ -24,11 +25,11 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: t.bg },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'اليوم', tabBarLabel: label('اليوم'), tabBarIcon: icon('today') }} />
-      <Tabs.Screen name="quran" options={{ title: 'القرآن', tabBarLabel: label('القرآن'), tabBarIcon: icon('quran') }} />
-      <Tabs.Screen name="adhkar" options={{ title: 'الأذكار', tabBarLabel: label('الأذكار'), tabBarIcon: icon('sun') }} />
-      <Tabs.Screen name="mizan" options={{ title: 'الميزان', tabBarLabel: label('الميزان'), tabBarIcon: icon('scale') }} />
-      <Tabs.Screen name="more" options={{ title: 'المزيد', tabBarLabel: label('المزيد'), tabBarIcon: icon('compass') }} />
+      <Tabs.Screen name="index" options={{ title: tr('اليوم', 'Today'), tabBarLabel: label(tr('اليوم', 'Today')), tabBarIcon: icon('today') }} />
+      <Tabs.Screen name="quran" options={{ title: tr('القرآن', 'Quran'), tabBarLabel: label(tr('القرآن', 'Quran')), tabBarIcon: icon('quran') }} />
+      <Tabs.Screen name="adhkar" options={{ title: tr('الأذكار', 'Adhkar'), tabBarLabel: label(tr('الأذكار', 'Adhkar')), tabBarIcon: icon('sun') }} />
+      <Tabs.Screen name="mizan" options={{ title: tr('الميزان', 'Mizan'), tabBarLabel: label(tr('الميزان', 'Mizan')), tabBarIcon: icon('scale') }} />
+      <Tabs.Screen name="more" options={{ title: tr('المزيد', 'More'), tabBarLabel: label(tr('المزيد', 'More')), tabBarIcon: icon('compass') }} />
     </Tabs>
   );
 }

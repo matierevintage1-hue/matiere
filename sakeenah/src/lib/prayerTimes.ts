@@ -1,28 +1,38 @@
 import { CalculationMethod, Coordinates, Madhab, PrayerTimes } from 'adhan';
 import type { CalcMethodId, PrayerKey, SavedLocation, Settings } from '@/models/types';
 import { hijriMonth } from './dates';
+import { localized, tr } from '@/i18n';
 
-export const PRAYER_NAMES: Record<PrayerKey, string> = {
-  fajr: 'الفجر',
-  dhuhr: 'الظهر',
-  asr: 'العصر',
-  maghrib: 'المغرب',
-  isha: 'العشاء',
-};
+export const PRAYER_NAMES: Record<PrayerKey, string> = localized({
+  fajr: ['الفجر', 'Fajr'],
+  dhuhr: ['الظهر', 'Dhuhr'],
+  asr: ['العصر', 'Asr'],
+  maghrib: ['المغرب', 'Maghrib'],
+  isha: ['العشاء', 'Isha'],
+});
 
-export const CALC_METHODS: { id: CalcMethodId; label: string }[] = [
-  { id: 'UmmAlQura', label: 'أم القرى (السعودية)' },
-  { id: 'MuslimWorldLeague', label: 'رابطة العالم الإسلامي' },
-  { id: 'Egyptian', label: 'الهيئة المصرية العامة للمساحة' },
-  { id: 'Karachi', label: 'جامعة العلوم الإسلامية بكراتشي' },
-  { id: 'Dubai', label: 'دبي' },
-  { id: 'Kuwait', label: 'الكويت' },
-  { id: 'Qatar', label: 'قطر' },
-  { id: 'NorthAmerica', label: 'أمريكا الشمالية (ISNA)' },
-];
+const METHOD_LABELS = localized<CalcMethodId>({
+  UmmAlQura: ['أم القرى (السعودية)', 'Umm Al-Qura (Saudi Arabia)'],
+  MuslimWorldLeague: ['رابطة العالم الإسلامي', 'Muslim World League'],
+  Egyptian: ['الهيئة المصرية العامة للمساحة', 'Egyptian General Authority of Survey'],
+  Karachi: ['جامعة العلوم الإسلامية بكراتشي', 'University of Islamic Sciences, Karachi'],
+  Dubai: ['دبي', 'Dubai'],
+  Kuwait: ['الكويت', 'Kuwait'],
+  Qatar: ['قطر', 'Qatar'],
+  NorthAmerica: ['أمريكا الشمالية (ISNA)', 'North America (ISNA)'],
+});
+export const CALC_METHODS: { id: CalcMethodId; label: string }[] = (Object.keys(METHOD_LABELS) as CalcMethodId[]).map(id => ({
+  id,
+  get label() {
+    return METHOD_LABELS[id];
+  },
+}));
 
 /** موقع افتراضي (مكة المكرمة) إلى أن يسمح المستخدم بالموقع */
-export const FALLBACK_LOCATION: SavedLocation = { latitude: 21.4225, longitude: 39.8262, label: 'مكة المكرمة' };
+export const FALLBACK_LOCATION: SavedLocation = { latitude: 21.4225, longitude: 39.8262, get label() {
+    return tr('مكة المكرمة', 'Makkah');
+  },
+};
 
 export type DayPrayerTimes = Record<PrayerKey | 'sunrise', Date>;
 

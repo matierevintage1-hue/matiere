@@ -5,13 +5,14 @@ import { PRAYER_NAMES } from '@/lib/prayerTimes';
 import { formatTime } from '@/lib/dates';
 import { radius, space, useTheme, type Palette } from '@/theme';
 import { AppText } from './ui';
+import { localized } from '@/i18n';
 
-export const STATUS_LABELS: Record<PrayerStatus, string> = {
-  jamaah: 'جماعة',
-  ontime: 'في وقتها',
-  late: 'متأخرة',
-  missed: 'فاتت',
-};
+export const STATUS_LABELS: Record<PrayerStatus, string> = localized({
+  jamaah: ['جماعة', 'Jama‘ah'],
+  ontime: ['في وقتها', 'On time'],
+  late: ['متأخرة', 'Late'],
+  missed: ['فاتت', 'Missed'],
+});
 const ORDER: PrayerStatus[] = ['jamaah', 'ontime', 'late', 'missed'];
 
 export function statusColors(s: PrayerStatus, t: Palette) {

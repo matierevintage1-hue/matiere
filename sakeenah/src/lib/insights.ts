@@ -1,5 +1,6 @@
 import { PRAYER_KEYS, type DayLog } from '@/models/types';
-import { addDays, dayKey, parseDayKey, WEEKDAYS_AR } from './dates';
+import { isEn, tr } from '@/i18n';
+import { addDays, dayKey, parseDayKey, weekdayName } from './dates';
 import { PRAYER_NAMES } from './prayerTimes';
 import { dayScore, isActiveDay } from './score';
 
@@ -57,7 +58,10 @@ export function computeInsights(days: Record<string, DayLog>, quranGoal: number,
     out.push({
       id: 'late-weekday',
       tone: 'gentle',
-      text: `${w.prayer} يتأخر عندك أيام ${WEEKDAYS_AR[w.weekday]}. يمكن خطة صغيرة لليلة اللي قبلها تفرق؟`,
+      text: tr(
+        `${w.prayer} يتأخر عندك أيام ${weekdayName(w.weekday)}. يمكن خطة صغيرة لليلة اللي قبلها تفرق؟`,
+        `${w.prayer} tends to slip on ${weekdayName(w.weekday)}s. Maybe a small plan the night before could help?`,
+      ),
     });
   }
 
@@ -71,7 +75,7 @@ export function computeInsights(days: Record<string, DayLog>, quranGoal: number,
   }
   if (best) {
     const b = best as { name: string; rate: number };
-    out.push({ id: 'best-prayer', tone: 'good', text: `ما شاء الله، ${b.name} في وقتها ${Math.round(b.rate * 100)}٪ من الأيام. ثبّتك الله.` });
+    out.push({ id: 'best-prayer', tone: 'good', text: tr(`ما شاء الله، ${b.name} في وقتها ${Math.round(b.rate * 100)}٪ من الأيام. ثبّتك الله.`, `MashaAllah, ${b.name} was on time ${Math.round(b.rate * 100)}% of days. May Allah keep you steadfast.`) });
   }
 
   // ٣) أثر النية الصباحية على اليوم
@@ -80,22 +84,22 @@ export function computeInsights(days: Record<string, DayLog>, quranGoal: number,
   if (withN.length >= 3 && withoutN.length >= 3) {
     const avg = (arr: DayLog[]) => arr.reduce((s, d) => s + dayScore(d, quranGoal), 0) / arr.length;
     const diff = Math.round(avg(withN) - avg(withoutN));
-    if (diff >= 8) out.push({ id: 'niyyah-effect', tone: 'good', text: `الأيام اللي تبدأها بنية، نتيجتها أعلى بـ ${diff} نقطة في المتوسط.` });
+    if (diff >= 8) out.push({ id: 'niyyah-effect', tone: 'good', text: tr(`الأيام اللي تبدأها بنية، نتيجتها أعلى بـ ${diff} نقطة في المتوسط.`, `Days you start with an intention score ${diff} points higher on average.`) });
   }
 
   // ٤) أذكار الصباح مقابل المساء
   if (logs.length >= 7) {
     const m = logs.filter(d => d.adhkarMorning).length / logs.length;
     const e = logs.filter(d => d.adhkarEvening).length / logs.length;
-    if (m - e >= 0.3) out.push({ id: 'evening-adhkar', tone: 'gentle', text: 'أذكار الصباح ثابتة عندك، والمساء تفوتك أحيانًا. جرّب تقرأها بعد العصر مباشرة.' });
-    else if (e - m >= 0.3) out.push({ id: 'morning-adhkar', tone: 'gentle', text: 'أذكار المساء ثابتة عندك، والصباح تفوتك أحيانًا. جرّب تقرأها بعد الفجر قبل الجوال.' });
+    if (m - e >= 0.3) out.push({ id: 'evening-adhkar', tone: 'gentle', text: tr('أذكار الصباح ثابتة عندك، والمساء تفوتك أحيانًا. جرّب تقرأها بعد العصر مباشرة.', 'Your morning adhkar are steady; the evening ones slip sometimes. Try reading them right after Asr.') });
+    else if (e - m >= 0.3) out.push({ id: 'morning-adhkar', tone: 'gentle', text: tr('أذكار المساء ثابتة عندك، والصباح تفوتك أحيانًا. جرّب تقرأها بعد الفجر قبل الجوال.', 'Your evening adhkar are steady; the morning ones slip sometimes. Try reading them after Fajr, before your phone.') });
   }
 
   // ٥) القرآن
   const qDays = logs.filter(d => d.quranPages > 0);
   if (qDays.length >= 5) {
     const pages = qDays.reduce((s, d) => s + d.quranPages, 0);
-    out.push({ id: 'quran', tone: 'good', text: `قرأت ${pages} صفحة في آخر ٨ أسابيع. القليل الدائم خير من الكثير المنقطع.` });
+    out.push({ id: 'quran', tone: 'good', text: tr(`قرأت ${pages} صفحة في آخر ٨ أسابيع. القليل الدائم خير من الكثير المنقطع.`, `You read ${pages} pages in the last 8 weeks. A little that lasts beats a lot that stops.`) });
   }
 
   return out;

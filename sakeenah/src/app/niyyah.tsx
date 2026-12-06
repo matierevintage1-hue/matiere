@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -36,10 +37,10 @@ export default function NiyyahScreen() {
       <ScrollView contentContainerStyle={{ padding: space.lg, paddingTop: insets.top + space.lg, paddingBottom: 140 }} keyboardShouldPersistTaps="handled">
         <View style={styles.head}>
           <View style={{ flex: 1 }}>
-            <AppText variant="title">وش نيتك اليوم؟</AppText>
-            <AppText variant="caption">اختر ما تنوي، واحتسب أجره من الآن</AppText>
+            <AppText variant="title">{tr('وش نيتك اليوم؟', 'What is your intention today?')}</AppText>
+            <AppText variant="caption">{tr('اختر ما تنوي، واحتسب أجره من الآن', 'Choose what you intend, and seek its reward from now')}</AppText>
           </View>
-          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel="إغلاق" hitSlop={10} style={[styles.close, { backgroundColor: t.surfaceAlt }]}>
+          <Pressable onPress={close} accessibilityRole="button" accessibilityLabel={tr('إغلاق', 'Close')} hitSlop={10} style={[styles.close, { backgroundColor: t.surfaceAlt }]}>
             <Icon name="close" size={18} color={t.muted} />
           </Pressable>
         </View>
@@ -81,7 +82,7 @@ export default function NiyyahScreen() {
           <Input
             value={custom}
             onChangeText={setCustom}
-            placeholder="اكتب نيتك… مثل: أزور جدتي"
+            placeholder={tr('اكتب نيتك… مثل: أزور جدتي', 'Write your intention… e.g. visit my grandmother')}
             maxLength={80}
             autoFocus
             returnKeyType="done"
@@ -93,7 +94,7 @@ export default function NiyyahScreen() {
 
       <View style={[styles.footer, { paddingBottom: insets.bottom + space.md, backgroundColor: t.bg, borderColor: t.border }]}>
         <Button
-          title={selected.length ? `توكلت على الله · ${selected.length}` : 'اختر نية واحدة على الأقل'}
+          title={selected.length ? tr(`توكلت على الله · ${selected.length}`, `I put my trust in Allah · ${selected.length}`) : tr('اختر نية واحدة على الأقل', 'Choose at least one intention')}
           onPress={save}
           disabled={!selected.length || (selected.length === 1 && selected[0] === 'custom' && !custom.trim())}
         />

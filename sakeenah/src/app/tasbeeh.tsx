@@ -1,8 +1,9 @@
 import React from 'react';
+import { isEn, tr } from '@/i18n';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { AppText, Button, Row, Screen } from '@/components/ui';
-import { TASBEEH_PHRASES } from '@/content/adhkar';
+import { TASBEEH_PHRASES, tasbeehMeaning } from '@/content/adhkar';
 import { success, tap } from '@/lib/haptics';
 import { useStore } from '@/storage/store';
 import { FONTS, radius, space, useTheme } from '@/theme';
@@ -30,7 +31,7 @@ export default function TasbeehScreen() {
   const progress = tb.target > 0 ? (inRound === 0 && tb.count > 0 ? 1 : inRound / tb.target) : 0;
 
   return (
-    <Screen title="السبحة" back contentStyle={{ alignItems: 'center' }}>
+    <Screen title={tr('السبحة', 'Tasbeeh')} back contentStyle={{ alignItems: 'center' }}>
       <View style={styles.pills}>
         {TASBEEH_PHRASES.map((p, i) => (
           <Pressable
@@ -48,8 +49,9 @@ export default function TasbeehScreen() {
       <AppText variant="heading" center style={{ marginTop: space.lg, fontSize: 22, lineHeight: 36 }}>
         {TASBEEH_PHRASES[tb.phrase] ?? TASBEEH_PHRASES[0]}
       </AppText>
+      {isEn() ? <AppText variant="caption" center>{tasbeehMeaning(TASBEEH_PHRASES[tb.phrase] ?? TASBEEH_PHRASES[0])}</AppText> : null}
 
-      <Pressable onPress={onTap} accessibilityRole="button" accessibilityLabel={`تسبيح، العدد ${tb.count}`} style={({ pressed }) => [{ marginVertical: space.xl, transform: [{ scale: pressed ? 0.97 : 1 }] }]}>
+      <Pressable onPress={onTap} accessibilityRole="button" accessibilityLabel={tr(`تسبيح، العدد ${tb.count}`, `Count ${tb.count}`)} style={({ pressed }) => [{ marginVertical: space.xl, transform: [{ scale: pressed ? 0.97 : 1 }] }]}>
         <Svg width={SIZE} height={SIZE}>
           <Circle cx={SIZE / 2} cy={SIZE / 2} r={R} stroke={t.surfaceAlt} strokeWidth={8} fill={t.surface} />
           <Circle
@@ -67,7 +69,7 @@ export default function TasbeehScreen() {
         <View style={StyleSheet.absoluteFill} pointerEvents="none">
           <View style={styles.center}>
             <AppText style={{ fontFamily: FONTS.bold, fontSize: 64, lineHeight: 80, color: t.primary }}>{tb.target > 0 ? inRound || (tb.count ? tb.target : 0) : tb.count}</AppText>
-            <AppText variant="caption">{tb.target > 0 ? `من ${tb.target}${rounds ? ` · ${rounds} دورة` : ''}` : 'بلا حد'}</AppText>
+            <AppText variant="caption">{tb.target > 0 ? tr(`من ${tb.target}${rounds ? ` · ${rounds} دورة` : ''}`, `of ${tb.target}${rounds ? ` · ${rounds} rounds` : ''}`) : tr('بلا حد', 'No limit')}</AppText>
           </View>
         </View>
       </Pressable>
@@ -83,8 +85,8 @@ export default function TasbeehScreen() {
           </Pressable>
         ))}
       </Row>
-      <Button kind="ghost" title="تصفير العدّاد" onPress={() => set({ count: 0 })} />
-      <AppText variant="caption" style={{ marginTop: space.sm }}>مجموع تسبيحاتك: {tb.total.toLocaleString('en')}</AppText>
+      <Button kind="ghost" title={tr('تصفير العدّاد', 'Reset counter')} onPress={() => set({ count: 0 })} />
+      <AppText variant="caption" style={{ marginTop: space.sm }}>{tr('مجموع تسبيحاتك: ', 'Your total: ')}{tb.total.toLocaleString('en')}</AppText>
     </Screen>
   );
 }

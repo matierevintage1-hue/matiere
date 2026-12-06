@@ -16,6 +16,7 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FONTS, radius, space, useTheme } from '@/theme';
 import { Icon } from './Icon';
+import { isEn, tr } from '@/i18n';
 
 /* ---------- نص ---------- */
 
@@ -35,7 +36,7 @@ export function AppText({
     <Text
       {...rest}
       style={[
-        { color: color ?? (variant === 'caption' ? t.muted : t.text), fontFamily: FONTS[weight ?? v.weight], fontSize: v.size, lineHeight: v.line, writingDirection: 'rtl' },
+        { color: color ?? (variant === 'caption' ? t.muted : t.text), fontFamily: FONTS[weight ?? v.weight], fontSize: v.size, lineHeight: v.line, writingDirection: isEn() ? 'ltr' : 'rtl' },
         center && { textAlign: 'center' },
         style,
       ]}
@@ -77,7 +78,7 @@ export function Screen({
       {back ? (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel="رجوع"
+          accessibilityLabel={tr('رجوع', 'Back')}
           hitSlop={10}
           onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
           style={[styles.backBtn, { backgroundColor: t.surfaceAlt }]}
@@ -217,7 +218,7 @@ export function Stepper({ value, onChange, min = 0, max = 604, suffix }: { value
   const btn = (icon: string, d: number) => (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={d > 0 ? 'زيادة' : 'إنقاص'}
+      accessibilityLabel={d > 0 ? tr('زيادة', 'Increase') : tr('إنقاص', 'Decrease')}
       onPress={() => onChange(Math.max(min, Math.min(max, value + d)))}
       style={({ pressed }) => [styles.stepBtn, { backgroundColor: t.surfaceAlt, opacity: pressed ? 0.7 : 1 }]}
     >
@@ -244,7 +245,7 @@ export function Input(props: TextInputProps) {
       {...props}
       style={[
         styles.input,
-        { backgroundColor: t.surface, borderColor: t.border, color: t.text, fontFamily: FONTS.regular, textAlign: 'right', writingDirection: 'rtl' },
+        { backgroundColor: t.surface, borderColor: t.border, color: t.text, fontFamily: FONTS.regular, textAlign: isEn() ? 'left' : 'right', writingDirection: isEn() ? 'ltr' : 'rtl' },
         props.style,
       ]}
     />

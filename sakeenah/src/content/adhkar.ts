@@ -1,4 +1,7 @@
+import { isEn } from '@/i18n';
 import type { Dhikr, DhikrCategory } from '@/models/types';
+import { MEANINGS_EN, NAMES_EN, NOTES_EN, SOURCES_EN, TITLES_EN } from './adhkar-en';
+import { normalizeArabic, verseTranslation } from './quran';
 
 // الأذكار من «حصن المسلم» للشيخ سعيد بن علي بن وهف القحطاني رحمه الله.
 // الآيات القرآنية لا تُكتب هنا: تُقرأ من نص المصحف المضمَّن (q: [سورة, من آية, إلى آية]).
@@ -195,3 +198,43 @@ export const NAMES = (
   'التواب المنتقم العفو الرؤوف مالك_الملك ذو_الجلال_والإكرام المقسط الجامع الغني المغني المانع الضار النافع النور ' +
   'الهادي البديع الباقي الوارث الرشيد الصبور'
 ).split(' ').map(n => n.replace(/_/g, ' '));
+
+/* ---------- English (UI language) ---------- */
+
+const normKey = (s: string) => normalizeArabic(s).replace(/[،,:.؛]/g, ' ').replace(/\s+/g, ' ').trim();
+const MEANING_KEYS = MEANINGS_EN.map(([k, v]) => [normKey(k), v] as const).sort((a, b) => b[0].length - a[0].length);
+
+function meaningOf(d: Dhikr): string | undefined {
+  if (d.q) {
+    const [s, from, to] = d.q;
+    const parts: string[] = [];
+    for (let a = from; a <= to; a++) parts.push(verseTranslation(s, a));
+    return parts.join(' ');
+  }
+  if (!d.text) return undefined;
+  const n = normKey(d.text);
+  return MEANING_KEYS.find(([k]) => n === k || n.startsWith(`${k} `))?.[1];
+}
+
+/** title/source/note تُقرأ بالإنجليزية في الواجهة الإنجليزية، مع meaning (ترجمة المعنى) */
+function localizeDhikr(d: Dhikr) {
+  const { title, source, note } = d;
+  Object.defineProperties(d, {
+    title: { enumerable: true, get: () => (isEn() && title ? TITLES_EN[title] ?? title : title) },
+    source: { enumerable: true, get: () => (isEn() && source ? SOURCES_EN[source] ?? source : source) },
+    note: { enumerable: true, get: () => (isEn() && note ? NOTES_EN[note] ?? note : note) },
+    meaning: { enumerable: true, get: () => (isEn() ? meaningOf(d) : undefined) },
+  });
+}
+
+for (const cat of ADHKAR) {
+  const title = cat.title;
+  Object.defineProperty(cat, 'title', { enumerable: true, get: () => (isEn() ? TITLES_EN[title] ?? title : title) });
+  cat.items.forEach(localizeDhikr);
+}
+
+/** معنى عبارة التسبيح بالإنجليزية */
+export const tasbeehMeaning = (phrase: string) => MEANING_KEYS.find(([k]) => normKey(phrase) === k)?.[1] ?? '';
+
+/** اسم من الأسماء الحسنى بحسب اللغة: [الاسم المعروض، المعنى] */
+export const nameEn = (i: number) => NAMES_EN[i];

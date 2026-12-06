@@ -22,12 +22,12 @@ struct PrayerWidgetView: View {
     let next = entry.snap?.next(after: entry.date)
     switch family {
     case .accessoryInline:
-      if let next { Text("\(next.n) \(timeText(next.date))") } else { Text("سكينة") }
+      if let next { Text("\(next.n) \(timeText(next.date))") } else { Text(L("سكينة", "Sakeenah")) }
 
     case .accessoryCircular:
       let logged = entry.snap?.loggedToday(entry.date) ?? 0
       Gauge(value: Double(logged), in: 0...5) {
-        Text("صلاتي")
+        Text(L("صلاتي", "My prayers"))
       } currentValueLabel: {
         Text("\(logged)/5").font(.system(size: 12, weight: .semibold))
       }
@@ -42,7 +42,7 @@ struct PrayerWidgetView: View {
           }
           Text(next.date, style: .relative).font(.caption)
         } else {
-          Text("افتح سكينة").font(.headline)
+          Text(L("افتح سكينة", "Open Sakeenah")).font(.headline)
         }
         Text(dhikr(for: entry.date)).font(.caption2).lineLimit(1)
       }
@@ -78,14 +78,14 @@ struct NextBlock: View {
   let hijri: String?
   var body: some View {
     VStack(alignment: .leading, spacing: 2) {
-      Text(hijri ?? "سكينة").font(.caption2).foregroundStyle(Color("muted")).lineLimit(1)
+      Text(hijri ?? L("سكينة", "Sakeenah")).font(.caption2).foregroundStyle(Color("muted")).lineLimit(1)
       if let next {
-        Text("الصلاة القادمة").font(.caption2).foregroundStyle(Color("primary"))
+        Text(L("الصلاة القادمة", "Next prayer")).font(.caption2).foregroundStyle(Color("primary"))
         Text(next.n).font(.title2.bold()).foregroundStyle(Color("ink"))
         Text(timeText(next.date)).font(.headline).foregroundStyle(Color("ink"))
         Text(next.date, style: .relative).font(.caption).foregroundStyle(Color("muted"))
       } else {
-        Text("افتح التطبيق لتحديث المواقيت").font(.caption).foregroundStyle(Color("ink"))
+        Text(L("افتح التطبيق لتحديث المواقيت", "Open the app to update prayer times")).font(.caption).foregroundStyle(Color("ink"))
       }
     }
     .frame(maxWidth: .infinity, alignment: .leading)

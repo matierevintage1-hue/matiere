@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { EvidenceText } from '@/components/EvidenceText';
@@ -15,10 +16,10 @@ import { radius, space, useTheme } from '@/theme';
 
 /** عبارات رحيمة حسب النتيجة — بلا لوم */
 function scoreMessage(score: number) {
-  if (score >= 85) return 'يوم مبارك، الحمد لله. اسأل الله القبول.';
-  if (score >= 60) return 'يوم طيب، وكل خطوة تُحسب لك.';
-  if (score >= 30) return 'كل يوم فرصة جديدة، وبكرة أجمل بإذن الله.';
-  return 'رحمة الله واسعة. ابدأ بخطوة صغيرة بكرة، والله يحب العمل الدائم ولو قلّ.';
+  if (score >= 85) return tr('يوم مبارك، الحمد لله. اسأل الله القبول.', 'A blessed day, alhamdulillah. Ask Allah to accept it.');
+  if (score >= 60) return tr('يوم طيب، وكل خطوة تُحسب لك.', 'A good day — every step counts for you.');
+  if (score >= 30) return tr('كل يوم فرصة جديدة، وبكرة أجمل بإذن الله.', 'Every day is a new chance, and tomorrow will be better, in sha Allah.');
+  return tr('رحمة الله واسعة. ابدأ بخطوة صغيرة بكرة، والله يحب العمل الدائم ولو قلّ.', 'Allah’s mercy is vast. Start with one small step tomorrow — Allah loves deeds that last, even if small.');
 }
 
 export default function MizanScreen() {
@@ -44,32 +45,33 @@ export default function MizanScreen() {
   if (day.reviewedAt) {
     return (
       <Screen>
-        <AppText variant="title">ميزان اليوم</AppText>
+        <AppText variant="title">{tr('ميزان اليوم', 'Today’s Mizan')}</AppText>
         <Card tone="primary" style={{ marginTop: space.lg, alignItems: 'center', paddingVertical: space.xxl }}>
           <Icon name="leaf" color={t.primary} size={34} />
-          <AppText variant="heading" center style={{ marginTop: space.md }}>تقبّل الله منك</AppText>
+          <AppText variant="heading" center style={{ marginTop: space.md }}>{tr('تقبّل الله منك', 'May Allah accept it from you')}</AppText>
           <AppText variant="caption" center style={{ marginTop: space.xs }}>{scoreMessage(score)}</AppText>
         </Card>
         <Card style={{ marginTop: space.lg }}>
-          <AppText variant="caption" style={{ marginBottom: space.sm }}>اختم يومك بهذا الدعاء</AppText>
-          <AppText variant="quote">{dua.text}</AppText>
+          <AppText variant="caption" style={{ marginBottom: space.sm }}>{tr('اختم يومك بهذا الدعاء', 'Close your day with this du‘a')}</AppText>
+          <AppText variant="quote" style={{ writingDirection: 'rtl', textAlign: isEn() ? 'right' : undefined }}>{dua.text}</AppText>
+          {dua.meaning ? <AppText variant="caption" style={{ fontStyle: 'italic', marginTop: 4 }}>{dua.meaning}</AppText> : null}
           <AppText variant="caption" color={t.sand} style={{ marginTop: space.xs }}>{dua.source}</AppText>
         </Card>
         {day.best || day.improve ? (
           <Card style={{ marginTop: space.lg, gap: space.sm }}>
-            {day.best ? <AppText><AppText weight="medium">أحسن شي اليوم: </AppText>{day.best}</AppText> : null}
-            {day.improve ? <AppText><AppText weight="medium">بكرة أصلح: </AppText>{day.improve}</AppText> : null}
+            {day.best ? <AppText><AppText weight="medium">{tr('أحسن شي اليوم: ', 'Best thing today: ')}</AppText>{day.best}</AppText> : null}
+            {day.improve ? <AppText><AppText weight="medium">{tr('بكرة أصلح: ', 'Tomorrow I’ll fix: ')}</AppText>{day.improve}</AppText> : null}
           </Card>
         ) : null}
-        <Button kind="ghost" title="تعديل ميزان اليوم" onPress={() => update({ reviewedAt: undefined })} style={{ marginTop: space.lg }} />
+        <Button kind="ghost" title={tr('تعديل ميزان اليوم', 'Edit today’s Mizan')} onPress={() => update({ reviewedAt: undefined })} style={{ marginTop: space.lg }} />
       </Screen>
     );
   }
 
   return (
     <Screen>
-      <AppText variant="title">ميزان اليوم</AppText>
-      <AppText variant="caption" style={{ marginBottom: space.lg }}>حاسب نفسك برفق — دقيقة واحدة تكفي</AppText>
+      <AppText variant="title">{tr('ميزان اليوم', 'Today’s Mizan')}</AppText>
+      <AppText variant="caption" style={{ marginBottom: space.lg }}>{tr('حاسب نفسك برفق — دقيقة واحدة تكفي', 'Reflect gently — one minute is enough')}</AppText>
 
       {/* النتيجة */}
       <Card tone="primary" style={{ marginBottom: space.xl }}>
@@ -78,14 +80,14 @@ export default function MizanScreen() {
             {isActiveDay(day) ? <AppText variant="title" color={t.primary}>{score}</AppText> : <Icon name="leaf" color={t.primary} size={28} />}
           </View>
           <View style={{ flex: 1 }}>
-            <AppText variant="label">{isActiveDay(day) ? 'نتيجة يومك' : 'ابدأ ميزانك'}</AppText>
-            <AppText variant="caption">{isActiveDay(day) ? scoreMessage(score) : 'سجّل صلواتك وأذكارك تحت، وتظهر نتيجتك هنا.'}</AppText>
+            <AppText variant="label">{isActiveDay(day) ? tr('نتيجة يومك', 'Your day’s score') : tr('ابدأ ميزانك', 'Start your Mizan')}</AppText>
+            <AppText variant="caption">{isActiveDay(day) ? scoreMessage(score) : tr('سجّل صلواتك وأذكارك تحت، وتظهر نتيجتك هنا.', 'Log your prayers and adhkar below and your score appears here.')}</AppText>
           </View>
         </Row>
       </Card>
 
       {/* الصلوات */}
-      <Section title="الصلوات">
+      <Section title={tr('الصلوات', 'Prayers')}>
         <Card>
           <Row gap={6} style={{ flexWrap: 'wrap' }}>
             {PRAYER_KEYS.map(p => {
@@ -101,7 +103,7 @@ export default function MizanScreen() {
           </Row>
           {unlogged.length ? (
             <View style={{ marginTop: space.sm }}>
-              <AppText variant="caption">ما سجلتها بعد:</AppText>
+              <AppText variant="caption">{tr('ما سجلتها بعد:', 'Not logged yet:')}</AppText>
               {unlogged.map(p => (
                 <PrayerRow key={p} prayer={p} status={day.prayers[p]} onChange={s => update(d => ({ prayers: s ? { ...d.prayers, [p]: s } : d.prayers }))} />
               ))}
@@ -111,25 +113,25 @@ export default function MizanScreen() {
       </Section>
 
       {/* الأذكار والقرآن */}
-      <Section title="الأذكار والقرآن">
+      <Section title={tr('الأذكار والقرآن', 'Adhkar & Quran')}>
         <Row gap={space.sm} style={{ alignItems: 'stretch', marginBottom: space.sm }}>
-          <ToggleTile label="أذكار الصباح" icon="sun" on={day.adhkarMorning} onPress={() => update(d => ({ adhkarMorning: !d.adhkarMorning }))} />
-          <ToggleTile label="أذكار المساء" icon="moon" on={day.adhkarEvening} onPress={() => update(d => ({ adhkarEvening: !d.adhkarEvening }))} />
+          <ToggleTile label={tr('أذكار الصباح', 'Morning adhkar')} icon="sun" on={day.adhkarMorning} onPress={() => update(d => ({ adhkarMorning: !d.adhkarMorning }))} />
+          <ToggleTile label={tr('أذكار المساء', 'Evening adhkar')} icon="moon" on={day.adhkarEvening} onPress={() => update(d => ({ adhkarEvening: !d.adhkarEvening }))} />
         </Row>
         <Card>
           <Row style={{ justifyContent: 'space-between' }}>
-            <AppText variant="label">صفحات القرآن</AppText>
-            <Stepper value={day.quranPages} onChange={v => update({ quranPages: v })} suffix="ص" />
+            <AppText variant="label">{tr('صفحات القرآن', 'Quran pages')}</AppText>
+            <Stepper value={day.quranPages} onChange={v => update({ quranPages: v })} suffix={tr('ص', 'p')} />
           </Row>
         </Card>
       </Section>
 
       {/* النيات */}
-      <Section title="نياتك — بأيها عملت؟">
+      <Section title={tr('نياتك — بأيها عملت؟', 'Your intentions — which did you act on?')}>
         {day.intentions.length === 0 ? (
           <PressableScale onPress={() => router.push('/niyyah')}>
             <Card>
-              <AppText variant="caption">ما سجلت نية اليوم. ما زال الوقت يسمح بنية لبقية اليوم ولنومك 🌙</AppText>
+              <AppText variant="caption">{tr('ما سجلت نية اليوم. ما زال الوقت يسمح بنية لبقية اليوم ولنومك 🌙', 'No intention logged today. There is still time to make one for the rest of your day and your sleep 🌙')}</AppText>
             </Card>
           </PressableScale>
         ) : (
@@ -157,15 +159,15 @@ export default function MizanScreen() {
       </Section>
 
       {/* سؤالان */}
-      <Section title="لحظة صدق">
+      <Section title={tr('لحظة صدق', 'A moment of honesty')}>
         <View style={{ gap: space.md }}>
           <View>
-            <AppText variant="caption" style={{ marginBottom: 6 }}>وش أحسن شي سويته اليوم؟</AppText>
-            <Input value={best} onChangeText={setBest} placeholder="ولو كان بسيط…" maxLength={140} />
+            <AppText variant="caption" style={{ marginBottom: 6 }}>{tr('وش أحسن شي سويته اليوم؟', 'What was the best thing you did today?')}</AppText>
+            <Input value={best} onChangeText={setBest} placeholder={tr('ولو كان بسيط…', 'Even if it was small…')} maxLength={140} />
           </View>
           <View>
-            <AppText variant="caption" style={{ marginBottom: 6 }}>وش تبي تصلحه بكرة؟</AppText>
-            <Input value={improve} onChangeText={setImprove} placeholder="خطوة وحدة تكفي" maxLength={140} />
+            <AppText variant="caption" style={{ marginBottom: 6 }}>{tr('وش تبي تصلحه بكرة؟', 'What would you like to improve tomorrow?')}</AppText>
+            <Input value={improve} onChangeText={setImprove} placeholder={tr('خطوة وحدة تكفي', 'One step is enough')} maxLength={140} />
           </View>
         </View>
       </Section>
@@ -174,7 +176,7 @@ export default function MizanScreen() {
         <EvidenceText evidence={encouragement} />
       </Card>
 
-      <Button title="ختمت يومي" icon="leaf" onPress={finish} />
+      <Button title={tr('ختمت يومي', 'Close my day')} icon="leaf" onPress={finish} />
     </Screen>
   );
 }

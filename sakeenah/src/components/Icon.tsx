@@ -1,3 +1,4 @@
+import { isEn } from '@/i18n';
 import React from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 import { useTheme } from '@/theme';
@@ -44,8 +45,10 @@ export function Icon({ name, size = 22, color, strokeWidth = 1.7 }: { name: stri
   const t = useTheme();
   const c = color ?? t.text;
   const paths = PATHS[name] ?? PATHS.sparkle;
+  // الأسهم تنعكس في الواجهة الإنجليزية (من اليسار لليمين)
+  const mirror = name === 'chevron' && isEn();
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={mirror ? { transform: [{ scaleX: -1 }] } : undefined}>
       {name === 'run' ? <Circle cx={14} cy={4.5} r={1.6} stroke={c} strokeWidth={strokeWidth} /> : null}
       {paths.map((d, i) =>
         name === 'run' && i === 0 ? null : (

@@ -1,4 +1,5 @@
 import { File, Paths } from 'expo-file-system';
+import { isEn, tr } from '@/i18n';
 import * as Sharing from 'expo-sharing';
 import { Platform, Share } from 'react-native';
 import type { BackupFile } from '@/storage/store';
@@ -25,7 +26,7 @@ export async function shareBackup(data: BackupFile): Promise<void> {
     file.create();
     await file.write(json);
     if (await Sharing.isAvailableAsync()) {
-      await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: 'تصدير بيانات سكينة', UTI: 'public.json' });
+      await Sharing.shareAsync(file.uri, { mimeType: 'application/json', dialogTitle: tr('تصدير بيانات سكينة', 'Export Sakeenah data'), UTI: 'public.json' });
       return;
     }
   } catch (e) {

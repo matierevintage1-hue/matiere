@@ -23,8 +23,8 @@ struct DhikrWidgetView: View {
   var reminder: String? {
     guard let s = entry.snap, s.date == dayKey(entry.date) else { return nil }
     let h = Calendar.current.component(.hour, from: entry.date)
-    if h >= 4 && h < 12 && !s.adhkarMorning { return "أذكار الصباح" }
-    if h >= 15 && h < 22 && !s.adhkarEvening { return "أذكار المساء" }
+    if h >= 4 && h < 12 && !s.adhkarMorning { return L("أذكار الصباح", "morning adhkar") }
+    if h >= 15 && h < 22 && !s.adhkarEvening { return L("أذكار المساء", "evening adhkar") }
     return nil
   }
 
@@ -35,7 +35,7 @@ struct DhikrWidgetView: View {
     case .accessoryRectangular:
       VStack(alignment: .leading, spacing: 2) {
         Text(dhikr(for: entry.date)).font(.headline).lineLimit(2).minimumScaleFactor(0.8)
-        if let reminder { Text("لم تقرأ \(reminder) بعد").font(.caption2) }
+        if let reminder { Text(L("لم تقرأ \(reminder) بعد", "You haven’t read your \(reminder) yet")).font(.caption2) }
       }
       .frame(maxWidth: .infinity, alignment: .leading)
     default:

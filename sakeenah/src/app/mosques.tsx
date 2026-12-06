@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { isEn, tr } from '@/i18n';
 import { ActivityIndicator, Linking, Platform, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { AppText, Button, Card, PressableScale, Row, Screen, Segmented } from '@/components/ui';
@@ -32,7 +33,7 @@ async function fetchMosques(lat: number, lon: number, radiusM: number): Promise<
         .map(e => {
           const p = e.center ?? (e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : null);
           if (!p) return null;
-          const name = e.tags?.['name:ar'] ?? e.tags?.name ?? 'مسجد';
+          const name = (isEn() ? e.tags?.['name:en'] ?? e.tags?.name : e.tags?.['name:ar'] ?? e.tags?.name) ?? tr('مسجد', 'Mosque');
           return { id: `${e.type}${e.id}`, name, lat: p.lat, lon: p.lon, km: distanceKm(lat, lon, p.lat, p.lon) };
         })
         .filter((m): m is Mosque => !!m)
@@ -56,8 +57,8 @@ function openDirections(m: Mosque) {
 }
 
 function distLabel(km: number) {
-  if (km < 1) return `${Math.round(km * 1000)} م · ${Math.max(1, Math.round((km * 1000) / 80))} د مشيًا`;
-  return `${km.toFixed(1)} كم`;
+  if (km < 1) return tr(`${Math.round(km * 1000)} م · ${Math.max(1, Math.round((km * 1000) / 80))} د مشيًا`, `${Math.round(km * 1000)} m · ${Math.max(1, Math.round((km * 1000) / 80))} min walk`);
+  return tr(`${km.toFixed(1)} كم`, `${km.toFixed(1)} km`);
 }
 
 export default function MosquesScreen() {
@@ -80,32 +81,32 @@ export default function MosquesScreen() {
       setList(await fetchMosques(r.location.latitude, r.location.longitude, Number(radius)));
       setState('done');
     } catch {
-      setMsg('تعذّر الاتصال بخدمة الخرائط. تأكد من الإنترنت وحاول مرة ثانية.');
+      setMsg(tr('تعذّر الاتصال بخدمة الخرائط. تأكد من الإنترنت وحاول مرة ثانية.', 'Could not reach the map service. Check your connection and try again.'));
       setState('error');
     }
   };
 
   return (
-    <Screen title="المساجد القريبة" back>
+    <Screen title={tr('المساجد القريبة', 'Nearby mosques')} back>
       <Segmented
-        options={[{ value: '1500', label: '١٫٥ كم' }, { value: '3000', label: '٣ كم' }, { value: '6000', label: '٦ كم' }]}
+        options={[{ value: '1500', label: tr('١٫٥ كم', '1.5 km') }, { value: '3000', label: tr('٣ كم', '3 km') }, { value: '6000', label: tr('٦ كم', '6 km') }]}
         value={radius}
         onChange={setRadius}
       />
-      <Button title={state === 'done' ? 'تحديث' : 'ابحث حولي'} icon="location" onPress={search} disabled={state === 'loading'} style={{ marginTop: space.md }} />
+      <Button title={state === 'done' ? tr('تحديث', 'Refresh') : tr('ابحث حولي', 'Search around me')} icon="location" onPress={search} disabled={state === 'loading'} style={{ marginTop: space.md }} />
       <AppText variant="caption" center style={{ marginTop: space.sm, marginBottom: space.lg }}>
-        عند البحث يُرسل موقعك التقريبي إلى OpenStreetMap فقط لجلب المساجد، ولا يُحفظ عندهم ولا عندنا.
+        {tr('عند البحث يُرسل موقعك التقريبي إلى OpenStreetMap فقط لجلب المساجد، ولا يُحفظ عندهم ولا عندنا.', 'When you search, your approximate location is sent to OpenStreetMap only to fetch mosques. It is not stored by them or by us.')}
       </AppText>
 
       {state === 'loading' ? <ActivityIndicator color={t.primary} style={{ marginTop: space.xl }} /> : null}
       {state === 'error' ? <Card><AppText variant="caption">{msg}</AppText></Card> : null}
       {state === 'done' && list.length === 0 ? (
-        <Card><AppText variant="caption">ما لقينا مساجد مسجّلة في الخريطة ضمن هذا النطاق. جرّب نطاق أوسع.</AppText></Card>
+        <Card><AppText variant="caption">{tr('ما لقينا مساجد مسجّلة في الخريطة ضمن هذا النطاق. جرّب نطاق أوسع.', 'No mosques are mapped within this range. Try a wider range.')}</AppText></Card>
       ) : null}
 
       <View style={{ gap: space.sm }}>
         {list.map(m => (
-          <PressableScale key={m.id} onPress={() => openDirections(m)} accessibilityRole="button" accessibilityLabel={`${m.name}، ${distLabel(m.km)}، اضغط للاتجاهات`}>
+          <PressableScale key={m.id} onPress={() => openDirections(m)} accessibilityRole="button" accessibilityLabel={tr(`${m.name}، ${distLabel(m.km)}، اضغط للاتجاهات`, `${m.name}, ${distLabel(m.km)}, tap for directions`)}>
             <Card>
               <Row gap={space.md}>
                 <View style={{ width: 42, height: 42, borderRadius: 12, backgroundColor: t.primarySoft, alignItems: 'center', justifyContent: 'center' }}>
@@ -115,13 +116,13 @@ export default function MosquesScreen() {
                   <AppText variant="label" numberOfLines={1}>{m.name}</AppText>
                   <AppText variant="caption">{distLabel(m.km)}</AppText>
                 </View>
-                <AppText variant="caption" color={t.primary}>الاتجاهات</AppText>
+                <AppText variant="caption" color={t.primary}>{tr('الاتجاهات', 'Directions')}</AppText>
               </Row>
             </Card>
           </PressableScale>
         ))}
       </View>
-      {state === 'done' && list.length ? <AppText variant="caption" center style={{ marginTop: space.md }}>بيانات الخرائط © مساهمو OpenStreetMap</AppText> : null}
+      {state === 'done' && list.length ? <AppText variant="caption" center style={{ marginTop: space.md }}>{tr('بيانات الخرائط © مساهمو OpenStreetMap', 'Map data © OpenStreetMap contributors')}</AppText> : null}
     </Screen>
   );
 }

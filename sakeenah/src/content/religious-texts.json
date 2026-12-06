@@ -9,8 +9,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "ما أكل أحدٌ طعامًا قطُّ خيرًا من أن يأكل من عمل يده",
-        "source": "رواه البخاري"
-      }
+        "source": "رواه البخاري",
+        "meaning_en": "No one has ever eaten better food than what he eats from the work of his own hands.",
+        "source_en": "Al-Bukhari"
+      },
+      "title_en": "Work",
+      "niyyah_en": "I work to earn lawful provision that keeps me and my family dignified"
     },
     {
       "id": "study",
@@ -20,8 +24,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "من سلك طريقًا يلتمس فيه علمًا سهّل الله له به طريقًا إلى الجنة",
-        "source": "رواه مسلم"
-      }
+        "source": "رواه مسلم",
+        "meaning_en": "Whoever takes a path seeking knowledge, Allah makes easy for him a path to Paradise.",
+        "source_en": "Muslim"
+      },
+      "title_en": "Study",
+      "niyyah_en": "I learn to benefit myself and my community and to remove ignorance from myself"
     },
     {
       "id": "sport",
@@ -31,8 +39,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "المؤمن القوي خيرٌ وأحبُّ إلى الله من المؤمن الضعيف، وفي كلٍّ خير",
-        "source": "رواه مسلم"
-      }
+        "source": "رواه مسلم",
+        "meaning_en": "The strong believer is better and more beloved to Allah than the weak believer, and in each there is good.",
+        "source_en": "Muslim"
+      },
+      "title_en": "Exercise",
+      "niyyah_en": "I strengthen my body so it helps me obey Allah"
     },
     {
       "id": "parents",
@@ -42,8 +54,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "سُئل النبي ﷺ: أيُّ العمل أحبُّ إلى الله؟ قال: «الصلاة على وقتها»، قيل: ثم أي؟ قال: «بر الوالدين»",
-        "source": "متفق عليه"
-      }
+        "source": "متفق عليه",
+        "meaning_en": "The Prophet ﷺ was asked: Which deed is most beloved to Allah? He said: “Prayer at its time.” Then which? “Kindness to parents.”",
+        "source_en": "Al-Bukhari & Muslim"
+      },
+      "title_en": "Honoring parents",
+      "niyyah_en": "I honor my parents and bring them joy"
     },
     {
       "id": "eating",
@@ -53,8 +69,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "إن الله ليرضى عن العبد أن يأكل الأكلة فيحمده عليها، أو يشرب الشربة فيحمده عليها",
-        "source": "رواه مسلم"
-      }
+        "source": "رواه مسلم",
+        "meaning_en": "Allah is pleased with a servant who eats a meal and praises Him for it, or drinks a drink and praises Him for it.",
+        "source_en": "Muslim"
+      },
+      "title_en": "Eating",
+      "niyyah_en": "I eat to have strength for worship, and I praise Allah for His blessing"
     },
     {
       "id": "sleep",
@@ -64,8 +84,12 @@
       "evidence": {
         "kind": "athar",
         "text": "قال معاذ بن جبل رضي الله عنه: أمّا أنا فأنام وأقوم، فأحتسب نومتي كما أحتسب قومتي",
-        "source": "رواه البخاري"
-      }
+        "source": "رواه البخاري",
+        "meaning_en": "Mu‘adh ibn Jabal (may Allah be pleased with him) said: As for me, I sleep and I stand in prayer, and I hope for reward for my sleep as I hope for it for my prayer.",
+        "source_en": "Al-Bukhari"
+      },
+      "title_en": "Sleep",
+      "niyyah_en": "I sleep to rest and rise energetic for Fajr and my work"
     },
     {
       "id": "kinship",
@@ -75,8 +99,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "من أحبَّ أن يُبسط له في رزقه، ويُنسأ له في أثره، فليصل رحمه",
-        "source": "متفق عليه"
-      }
+        "source": "متفق عليه",
+        "meaning_en": "Whoever would like his provision to be increased and his life extended, let him maintain the ties of kinship.",
+        "source_en": "Al-Bukhari & Muslim"
+      },
+      "title_en": "Family ties",
+      "niyyah_en": "I keep in touch with my relatives by a call, a visit, or a gift"
     },
     {
       "id": "helping",
@@ -86,8 +114,12 @@
       "evidence": {
         "kind": "hadith",
         "text": "والله في عون العبد ما كان العبد في عون أخيه",
-        "source": "رواه مسلم"
-      }
+        "source": "رواه مسلم",
+        "meaning_en": "Allah helps the servant as long as the servant helps his brother.",
+        "source_en": "Muslim"
+      },
+      "title_en": "Helping others",
+      "niyyah_en": "I meet someone’s need and make things easier for them"
     },
     {
       "id": "custom",
@@ -97,39 +129,56 @@
       "evidence": {
         "kind": "hadith",
         "text": "إنما الأعمال بالنيات، وإنما لكل امرئٍ ما نوى",
-        "source": "متفق عليه"
-      }
+        "source": "متفق عليه",
+        "meaning_en": "Actions are only by intentions, and every person will have only what they intended.",
+        "source_en": "Al-Bukhari & Muslim"
+      },
+      "title_en": "Personal intention",
+      "niyyah_en": ""
     }
   ],
   "closingDuas": [
     {
       "text": "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت",
-      "source": "سيد الاستغفار — رواه البخاري"
+      "source": "سيد الاستغفار — رواه البخاري",
+      "meaning_en": "O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favor upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+      "source_en": "Sayyid al-Istighfar — Al-Bukhari"
     },
     {
       "text": "اللهم أعنّي على ذكرك، وشكرك، وحسن عبادتك",
-      "source": "رواه أبو داود والنسائي"
+      "source": "رواه أبو داود والنسائي",
+      "meaning_en": "O Allah, help me to remember You, to thank You, and to worship You well.",
+      "source_en": "Abu Dawud & An-Nasa’i"
     },
     {
       "text": "أستغفر الله وأتوب إليه",
-      "source": "كان النبي ﷺ يقولها أكثر من سبعين مرة في اليوم — رواه البخاري"
+      "source": "كان النبي ﷺ يقولها أكثر من سبعين مرة في اليوم — رواه البخاري",
+      "meaning_en": "I seek Allah’s forgiveness and turn to Him in repentance.",
+      "source_en": "The Prophet ﷺ said it more than seventy times a day — Al-Bukhari"
     }
   ],
   "encouragement": [
     {
       "kind": "ayah",
       "text": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا",
-      "source": "[الزمر: 53]"
+      "source": "[الزمر: 53]",
+      "meaning_en": "Say, “O My servants who have transgressed against themselves, do not despair of the mercy of Allah. Indeed, Allah forgives all sins.”",
+      "source_en": "[Az-Zumar 39:53]"
     },
     {
       "kind": "hadith",
       "text": "أحبُّ الأعمال إلى الله أدومها وإن قلّ",
-      "source": "متفق عليه"
+      "source": "متفق عليه",
+      "meaning_en": "The most beloved deeds to Allah are the most consistent, even if small.",
+      "source_en": "Al-Bukhari & Muslim"
     },
     {
       "kind": "hadith",
       "text": "إن الدين يُسر، ولن يُشادَّ الدينَ أحدٌ إلا غلبه، فسدِّدوا وقاربوا وأبشروا",
-      "source": "رواه البخاري"
+      "source": "رواه البخاري",
+      "meaning_en": "The religion is ease, and no one burdens himself in religion except that it overwhelms him. So be steady, come close, and rejoice.",
+      "source_en": "Al-Bukhari"
     }
-  ]
+  ],
+  "_TODO_REVIEW_EN": "TODO(review): English titles and translations of meaning (meaning_en) were added for the English UI. Please review them against a trusted translation (e.g. sunnah.com, quran.com Saheeh International) before publishing. The Arabic text remains the authoritative text shown in both languages."
 }

@@ -1,10 +1,11 @@
 import { router } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React, { useMemo, useState } from 'react';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Input, PressableScale } from '@/components/ui';
 import { WirdCard } from '@/components/WirdCard';
-import { arabicNumber, normalizeArabic, quran } from '@/content/quran';
+import { arabicNumber, normalizeArabic, quran, surahMeaning, surahTitle } from '@/content/quran';
 import { FONTS, space, useTheme } from '@/theme';
 
 export default function QuranScreen() {
@@ -30,11 +31,11 @@ export default function QuranScreen() {
         initialNumToRender={20}
         ListHeaderComponent={
           <View style={{ marginBottom: space.md }}>
-            <AppText variant="title" style={{ marginBottom: space.md }}>القرآن الكريم</AppText>
+            <AppText variant="title" style={{ marginBottom: space.md }}>{tr('القرآن الكريم', 'The Holy Quran')}</AppText>
             <View style={{ marginBottom: space.md }}>
               <WirdCard />
             </View>
-            <Input value={q} onChangeText={setQ} placeholder="ابحث باسم السورة أو رقمها" returnKeyType="search" />
+            <Input value={q} onChangeText={setQ} placeholder={tr('ابحث باسم السورة أو رقمها', 'Search by surah name or number')} returnKeyType="search" />
           </View>
         }
         renderItem={({ item: s }) => (
@@ -42,14 +43,21 @@ export default function QuranScreen() {
             onPress={() => router.push({ pathname: '/surah/[id]', params: { id: String(s.id) } })}
             style={[styles.row, { borderColor: t.border }]}
             accessibilityRole="button"
-            accessibilityLabel={`سورة ${s.name}`}
+            accessibilityLabel={surahTitle(s.id)}
           >
             <View style={[styles.num, { borderColor: t.sand }]}>
               <AppText variant="caption" color={t.sand} weight="medium">{arabicNumber(s.id)}</AppText>
             </View>
             <View style={{ flex: 1 }}>
-              <AppText style={{ fontFamily: FONTS.quran, fontSize: 21, lineHeight: 34 }}>{s.name}</AppText>
-              <AppText variant="caption">{s.type === 'meccan' ? 'مكية' : 'مدنية'} · {arabicNumber(s.total_verses)} آية</AppText>
+              {isEn() ? (
+                <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <AppText variant="label">{s.transliteration} <AppText variant="caption">· {surahMeaning(s.id)}</AppText></AppText>
+                  <AppText style={{ fontFamily: FONTS.quran, fontSize: 19, lineHeight: 30 }}>{s.name}</AppText>
+                </View>
+              ) : (
+                <AppText style={{ fontFamily: FONTS.quran, fontSize: 21, lineHeight: 34 }}>{s.name}</AppText>
+              )}
+              <AppText variant="caption">{s.type === 'meccan' ? tr('مكية', 'Meccan') : tr('مدنية', 'Medinan')} · {arabicNumber(s.total_verses)} {tr('آية', 'verses')}</AppText>
             </View>
           </PressableScale>
         )}

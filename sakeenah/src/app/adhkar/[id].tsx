@@ -1,11 +1,12 @@
 import { useLocalSearchParams } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React from 'react';
 import { Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { AppText, Button, Card, PressableScale, Row, Screen } from '@/components/ui';
 import { WALLET_LINKS } from '@/config';
 import { ADHKAR } from '@/content/adhkar';
-import { arabicNumber, ayat, BISMILLAH } from '@/content/quran';
+import { arabicDigits, ayat, BISMILLAH } from '@/content/quran';
 import { categoryProgress } from '@/lib/adhkarProgress';
 import { success, tap } from '@/lib/haptics';
 import type { Dhikr, DhikrCategory } from '@/models/types';
@@ -43,7 +44,7 @@ export default function AdhkarReader() {
       back
       headerRight={
         <Pressable onPress={reset} accessibilityRole="button" hitSlop={8} style={[styles.reset, { backgroundColor: t.surfaceAlt }]}>
-          <AppText variant="caption">إعادة</AppText>
+          <AppText variant="caption">{tr('إعادة', 'Reset')}</AppText>
         </Pressable>
       }
     >
@@ -51,7 +52,7 @@ export default function AdhkarReader() {
         <View style={{ width: `${(done / total) * 100}%`, height: '100%', backgroundColor: t.primary, borderRadius: radius.pill }} />
       </View>
       <AppText variant="caption" style={{ marginBottom: space.md }}>
-        {done} من {total} · اضغط على الذكر للعدّ
+        {tr(`${done} من ${total} · اضغط على الذكر للعدّ`, `${done} of ${total} · Tap a dhikr to count`)}
       </AppText>
 
       <View style={{ gap: space.sm }}>
@@ -63,7 +64,7 @@ export default function AdhkarReader() {
       {done === total ? (
         <Card tone="primary" style={{ marginTop: space.lg, alignItems: 'center' }}>
           <Icon name="leaf" color={t.primary} size={30} />
-          <AppText variant="heading" style={{ marginTop: space.sm }}>تقبّل الله منك</AppText>
+          <AppText variant="heading" style={{ marginTop: space.sm }}>{tr('تقبّل الله منك', 'May Allah accept it from you')}</AppText>
         </Card>
       ) : null}
 
@@ -77,26 +78,27 @@ function DhikrCard({ d, count, onPress }: { d: Dhikr; count: number; onPress: ()
   const complete = count >= d.count;
   const remaining = d.count - count;
   return (
-    <PressableScale onPress={onPress} accessibilityRole="button" accessibilityLabel={`${d.title ?? 'ذكر'}، المتبقي ${remaining}`}>
+    <PressableScale onPress={onPress} accessibilityRole="button" accessibilityLabel={tr(`${d.title ?? 'ذكر'}، المتبقي ${remaining}`, `${d.title ?? 'Dhikr'}, ${remaining} remaining`)}>
       <Card style={complete ? { opacity: 0.5 } : undefined}>
         {d.title ? <AppText variant="caption" color={t.sand} weight="medium">{d.title}</AppText> : null}
         {d.q ? (
-          <Text style={{ fontFamily: FONTS.quran, fontSize: 22, lineHeight: 46, color: t.text, writingDirection: 'rtl' }}>
+          <Text style={{ fontFamily: FONTS.quran, fontSize: 22, lineHeight: 46, color: t.text, writingDirection: 'rtl', textAlign: isEn() ? 'right' : undefined }}>
             {d.opening ? <Text style={{ color: t.muted, fontSize: 17 }}>{d.opening}{'\n'}</Text> : null}
             {d.bismillah ? <Text>{BISMILLAH}{'\n'}</Text> : null}
             {ayat(d.q[0], d.q[1], d.q[2]).map((v, k) => (
               <Text key={k}>
                 {v}
-                <Text style={{ color: t.sand }}>{` ﴿${arabicNumber(d.q![1] + k)}﴾ `}</Text>
+                <Text style={{ color: t.sand }}>{` ﴿${arabicDigits(d.q![1] + k)}﴾ `}</Text>
               </Text>
             ))}
           </Text>
         ) : (
-          <AppText style={{ fontSize: 19, lineHeight: 36 }}>{d.text}</AppText>
+          <AppText style={{ fontSize: 19, lineHeight: 36, writingDirection: 'rtl', textAlign: isEn() ? 'right' : undefined }}>{d.text}</AppText>
         )}
+        {d.meaning ? <AppText style={{ marginTop: space.sm, fontSize: 15, lineHeight: 23 }}>{d.meaning}</AppText> : null}
         {d.note ? <AppText variant="caption" style={{ marginTop: space.sm }}>{d.note}</AppText> : null}
         <Row style={{ justifyContent: 'space-between', marginTop: space.md }}>
-          <AppText variant="caption" style={{ flex: 1 }}>{d.source ?? (d.q ? 'قرآن كريم' : '')}</AppText>
+          <AppText variant="caption" style={{ flex: 1 }}>{d.source ?? (d.q ? tr('قرآن كريم', 'Holy Quran') : '')}</AppText>
           <View style={[styles.counter, { backgroundColor: complete ? t.primary : t.primarySoft }]}>
             {complete ? (
               <Icon name="check" size={18} color={t.onPrimary} strokeWidth={2.4} />
@@ -115,7 +117,7 @@ function WalletButtons({ cat }: { cat: DhikrCategory }) {
   const links = WALLET_LINKS[cat.id];
   const url = Platform.OS === 'ios' ? links.apple : Platform.OS === 'android' ? links.google : links.apple || links.google;
   if (!url) return null;
-  const label = Platform.OS === 'android' ? 'أضف إلى Google Wallet' : 'أضف إلى Apple Wallet';
+  const label = Platform.OS === 'android' ? tr('أضف إلى Google Wallet', 'Add to Google Wallet') : tr('أضف إلى Apple Wallet', 'Add to Apple Wallet');
   return <Button title={label} icon="wallet" onPress={() => Linking.openURL(url)} style={{ marginTop: space.xl, backgroundColor: '#000' }} />;
 }
 

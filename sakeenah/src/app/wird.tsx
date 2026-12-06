@@ -1,9 +1,10 @@
 import { router } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { AppText, Button, Card, Row, Screen, Section, Stepper } from '@/components/ui';
 import { WirdCard } from '@/components/WirdCard';
-import { arabicNumber, surah } from '@/content/quran';
+import { arabicNumber, surahTitle } from '@/content/quran';
 import { useWird } from '@/lib/useWird';
 import { juzOf, juzStart, pageStart, TOTAL_PAGES } from '@/lib/wird';
 import { useStore } from '@/storage/store';
@@ -23,29 +24,32 @@ export default function WirdScreen() {
   };
 
   return (
-    <Screen title="استكمال الورد" back>
+    <Screen title={tr('استكمال الورد', 'Continue your wird')} back>
       <WirdCard />
 
       <Card style={{ marginTop: space.md }}>
-        <AppText variant="label">كيف يعمل؟</AppText>
+        <AppText variant="label">{tr('كيف يعمل؟', 'How it works')}</AppText>
         <AppText variant="caption" style={{ marginTop: 4 }}>
-          اضغط «أكمل وردك» لتفتح المصحف حيث توقفت، وعند انتهائك اضغط على آخر آية قرأتها. تُحسب الصفحات تلقائيًا في ورد اليوم، ويبدأ وردك غدًا من بعدها.
+          {tr(
+            'اضغط «أكمل وردك» لتفتح المصحف حيث توقفت، وعند انتهائك اضغط على آخر آية قرأتها. تُحسب الصفحات تلقائيًا في ورد اليوم، ويبدأ وردك غدًا من بعدها.',
+            'Tap “Continue reading” to open the mushaf where you stopped. When you finish, tap the last verse you read. Pages are counted toward today’s wird automatically, and tomorrow starts right after it.',
+          )}
         </AppText>
       </Card>
 
-      <Section title="الهدف اليومي">
+      <Section title={tr('الهدف اليومي', 'Daily goal')}>
         <Card>
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1 }}>
-              <AppText variant="label">صفحات كل يوم</AppText>
+              <AppText variant="label">{tr('صفحات كل يوم', 'Pages per day')}</AppText>
               <AppText variant="caption">
-                {settings.quranGoalPages > 0 ? `تختم تقريبًا كل ${arabicNumber(Math.ceil(TOTAL_PAGES / settings.quranGoalPages))} يومًا` : ''}
+                {settings.quranGoalPages > 0 ? tr(`تختم تقريبًا كل ${arabicNumber(Math.ceil(TOTAL_PAGES / settings.quranGoalPages))} يومًا`, `About one khatma every ${Math.ceil(TOTAL_PAGES / settings.quranGoalPages)} days`) : ''}
               </AppText>
             </View>
-            <Stepper value={settings.quranGoalPages} min={1} max={60} onChange={v => updateSettings({ quranGoalPages: v })} suffix="ص" />
+            <Stepper value={settings.quranGoalPages} min={1} max={60} onChange={v => updateSettings({ quranGoalPages: v })} suffix={tr('ص', 'p')} />
           </Row>
           <Row gap={6} style={{ marginTop: space.md, flexWrap: 'wrap' }}>
-            {[{ v: 2, l: 'صفحتان' }, { v: 5, l: '٥ صفحات' }, { v: 10, l: 'نصف جزء' }, { v: 20, l: 'جزء (ختمة شهرية)' }].map(o => (
+            {[{ v: 2, l: tr('صفحتان', '2 pages') }, { v: 5, l: tr('٥ صفحات', '5 pages') }, { v: 10, l: tr('نصف جزء', 'Half a juz') }, { v: 20, l: tr('جزء (ختمة شهرية)', '1 juz (monthly khatma)') }].map(o => (
               <Pressable key={o.v} onPress={() => updateSettings({ quranGoalPages: o.v })}
                 style={[styles.chip, { borderColor: settings.quranGoalPages === o.v ? t.primary : t.border, backgroundColor: settings.quranGoalPages === o.v ? t.primarySoft : t.surface }]}>
                 <AppText variant="caption" color={settings.quranGoalPages === o.v ? t.primary : t.text}>{o.l}</AppText>
@@ -55,12 +59,12 @@ export default function WirdScreen() {
         </Card>
       </Section>
 
-      <Section title="ابدأ من جزء">
+      <Section title={tr('ابدأ من جزء', 'Start from a juz')}>
         <View style={styles.grid}>
           {Array.from({ length: 30 }, (_, i) => i + 1).map(j => {
             const on = j === currentJuz;
             return (
-              <Pressable key={j} accessibilityLabel={`الجزء ${j}`} onPress={() => goTo(juzStart(j))}
+              <Pressable key={j} accessibilityLabel={tr(`الجزء ${j}`, `Juz ${j}`)} onPress={() => goTo(juzStart(j))}
                 style={[styles.juz, { backgroundColor: on ? t.primary : t.surface, borderColor: on ? t.primary : t.border }]}>
                 <AppText variant="label" color={on ? t.onPrimary : t.text}>{arabicNumber(j)}</AppText>
               </Pressable>
@@ -69,35 +73,35 @@ export default function WirdScreen() {
         </View>
       </Section>
 
-      <Section title="ابدأ من صفحة">
+      <Section title={tr('ابدأ من صفحة', 'Start from a page')}>
         <Card>
           <Row style={{ justifyContent: 'space-between' }}>
             <View style={{ flex: 1 }}>
-              <AppText variant="label">الصفحة {arabicNumber(page)}</AppText>
-              <AppText variant="caption">سورة {surah(pageStart(page).surah).name} · آية {arabicNumber(pageStart(page).ayah)}</AppText>
+              <AppText variant="label">{tr('الصفحة', 'Page')} {arabicNumber(page)}</AppText>
+              <AppText variant="caption">{surahTitle(pageStart(page).surah)} · {tr('آية', 'verse')} {arabicNumber(pageStart(page).ayah)}</AppText>
             </View>
             <Stepper value={page} min={1} max={TOTAL_PAGES} onChange={setPage} />
           </Row>
           <Row gap={6} style={{ marginTop: space.sm }}>
             {[-10, 10].map(d => (
-              <Button key={d} kind="soft" title={d > 0 ? '+١٠' : '−١٠'} style={{ flex: 1, paddingVertical: 6 }} onPress={() => setPage(p => Math.min(TOTAL_PAGES, Math.max(1, p + d)))} />
+              <Button key={d} kind="soft" title={d > 0 ? tr('+١٠', '+10') : tr('−١٠', '−10')} style={{ flex: 1, paddingVertical: 6 }} onPress={() => setPage(p => Math.min(TOTAL_PAGES, Math.max(1, p + d)))} />
             ))}
           </Row>
-          <Button title="ابدأ من هذه الصفحة" style={{ marginTop: space.sm }} onPress={() => goTo(pageStart(page))} />
+          <Button title={tr('ابدأ من هذه الصفحة', 'Start from this page')} style={{ marginTop: space.sm }} onPress={() => goTo(pageStart(page))} />
         </Card>
       </Section>
 
-      <Section title="ختمة جديدة">
+      <Section title={tr('ختمة جديدة', 'New khatma')}>
         {confirmReset ? (
           <Card>
-            <AppText>سيعود موضع وردك إلى أول المصحف. يبقى عدد ختماتك وسجلّ أيامك كما هو.</AppText>
+            <AppText>{tr('سيعود موضع وردك إلى أول المصحف. يبقى عدد ختماتك وسجلّ أيامك كما هو.', 'Your place will return to the start of the mushaf. Your khatma count and daily history stay as they are.')}</AppText>
             <Row gap={space.sm} style={{ marginTop: space.md }}>
-              <Button title="ابدأ من الفاتحة" style={{ flex: 1 }} onPress={() => { setConfirmReset(false); goTo({ surah: 1, ayah: 1 }); }} />
-              <Button kind="soft" title="إلغاء" style={{ flex: 1 }} onPress={() => setConfirmReset(false)} />
+              <Button title={tr('ابدأ من الفاتحة', 'Start from Al-Fatihah')} style={{ flex: 1 }} onPress={() => { setConfirmReset(false); goTo({ surah: 1, ayah: 1 }); }} />
+              <Button kind="soft" title={tr('إلغاء', 'Cancel')} style={{ flex: 1 }} onPress={() => setConfirmReset(false)} />
             </Row>
           </Card>
         ) : (
-          <Button kind="soft" title="ابدأ ختمة جديدة من الفاتحة" onPress={() => setConfirmReset(true)} />
+          <Button kind="soft" title={tr('ابدأ ختمة جديدة من الفاتحة', 'Start a new khatma from Al-Fatihah')} onPress={() => setConfirmReset(true)} />
         )}
       </Section>
     </Screen>

@@ -10,21 +10,24 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import React, { useEffect } from 'react';
-import { I18nManager, Platform } from 'react-native';
+import { I18nManager, Platform, View } from 'react-native';
+import { setLang, type Lang } from '@/i18n';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { notificationsSupported, rescheduleAll } from '@/lib/notifications';
 import { StoreProvider, useStore, useToday } from '@/storage/store';
 import { syncWidgets } from '@/widgets/sync';
 import { ThemeProvider, useTheme } from '@/theme';
 
-// واجهة عربية بالكامل من اليمين لليسار
+// التطبيق مبني من اليمين لليسار؛ للإنجليزية نقلب الاتجاه بخاصية direction على الجذر.
 if (Platform.OS !== 'web' && !I18nManager.isRTL) {
   I18nManager.allowRTL(true);
   I18nManager.forceRTL(true);
 }
-if (Platform.OS === 'web' && typeof document !== 'undefined') {
-  document.documentElement.dir = 'rtl';
-  document.documentElement.lang = 'ar';
+function applyDocumentLang(lang: Lang) {
+  if (Platform.OS === 'web' && typeof document !== 'undefined') {
+    document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+    document.documentElement.lang = lang;
+  }
 }
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -47,10 +50,15 @@ function Themed({ fontsLoaded }: { fontsLoaded: boolean }) {
     if (show) SplashScreen.hideAsync().catch(() => {});
   }, [show]);
   if (!show) return null;
+  const lang = settings.lang ?? 'ar';
+  setLang(lang);
+  applyDocumentLang(lang);
   return (
     <ThemeProvider pref={settings.theme}>
-      <AppStack />
-      <NotificationBridge />
+      <View key={lang} style={{ flex: 1, direction: lang === 'en' ? 'ltr' : 'rtl' }}>
+        <AppStack />
+        <NotificationBridge />
+      </View>
     </ThemeProvider>
   );
 }

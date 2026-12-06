@@ -1,4 +1,5 @@
 import { Coordinates, Qibla } from 'adhan';
+import { isEn, tr } from '@/i18n';
 import * as Location from 'expo-location';
 import React, { useEffect, useRef, useState } from 'react';
 import { Platform, View } from 'react-native';
@@ -7,6 +8,7 @@ import { AppText, Button, Card, Screen } from '@/components/ui';
 import { success } from '@/lib/haptics';
 import { distanceKm, KAABA, locateMe } from '@/lib/location';
 import { FALLBACK_LOCATION } from '@/lib/prayerTimes';
+import { placeLabel } from '@/content/cities';
 import { useStore } from '@/storage/store';
 import { FONTS, space, useTheme } from '@/theme';
 
@@ -28,9 +30,9 @@ export default function QiblaScreen() {
     let sub: Location.LocationSubscription | undefined;
     (async () => {
       const perm = await Location.requestForegroundPermissionsAsync();
-      if (!perm.granted) return setError('نحتاج إذن الموقع لتشغيل البوصلة.');
+      if (!perm.granted) return setError(tr('نحتاج إذن الموقع لتشغيل البوصلة.', 'Location permission is needed for the compass.'));
       sub = await Location.watchHeadingAsync(h => setHeading(h.trueHeading >= 0 ? h.trueHeading : h.magHeading));
-    })().catch(() => setError('البوصلة غير متوفرة في هذا الجهاز.'));
+    })().catch(() => setError(tr('البوصلة غير متوفرة في هذا الجهاز.', 'The compass is not available on this device.')));
     return () => sub?.remove();
   }, []);
 
@@ -44,11 +46,11 @@ export default function QiblaScreen() {
   const dialRotation = heading == null ? 0 : -heading;
 
   return (
-    <Screen title="القبلة" back contentStyle={{ alignItems: 'center' }}>
+    <Screen title={tr('القبلة', 'Qibla')} back contentStyle={{ alignItems: 'center' }}>
       {settings.location ? (
-        <AppText variant="caption" center>{loc.label ?? ''} · المسافة إلى مكة {km.toLocaleString('en')} كم</AppText>
+        <AppText variant="caption" center>{placeLabel(loc.label) ?? ''} · {tr(`المسافة إلى مكة ${km.toLocaleString('en')} كم`, `${km.toLocaleString('en')} km to Makkah`)}</AppText>
       ) : (
-        <AppText variant="caption" center color={t.sand}>حدّد موقعك من زر «تحديث موقعي» لتظهر القبلة بدقة</AppText>
+        <AppText variant="caption" center color={t.sand}>{tr('حدّد موقعك من زر «تحديث موقعي» لتظهر القبلة بدقة', 'Tap “Update my location” for an accurate Qibla')}</AppText>
       )}
 
       <View style={{ width: S, height: S, marginVertical: space.xl }}>
@@ -67,7 +69,7 @@ export default function QiblaScreen() {
                 transform={`rotate(${i * 5} ${MID} ${MID})`}
               />
             ))}
-            {([['شمال', 0], ['شرق', 90], ['جنوب', 180], ['غرب', 270]] as const).map(([l, a]) => {
+            {([[tr('شمال', 'N'), 0], [tr('شرق', 'E'), 90], [tr('جنوب', 'S'), 180], [tr('غرب', 'W'), 270]] as const).map(([l, a]) => {
               // نص أفقي دائمًا: نحسب موضعه ونلغي دوران القرص عنه
               const rad = (a * Math.PI) / 180;
               const x = MID + Math.sin(rad) * (MID - 52);
@@ -93,21 +95,21 @@ export default function QiblaScreen() {
 
       {heading == null ? (
         <Card style={{ alignSelf: 'stretch' }}>
-          <AppText center variant="label">القبلة على بُعد {Math.round(qibla)}° من الشمال</AppText>
+          <AppText center variant="label">{tr(`القبلة على بُعد ${Math.round(qibla)}° من الشمال`, `Qibla is ${Math.round(qibla)}° from north`)}</AppText>
           <AppText center variant="caption">
-            {error ?? (Platform.OS === 'web' ? 'البوصلة تعمل على الجوال فقط.' : 'جاري تشغيل البوصلة… حرّك جوالك على شكل ٨ للمعايرة.')}
+            {error ?? (Platform.OS === 'web' ? tr('البوصلة تعمل على الجوال فقط.', 'The compass works on phones only.') : tr('جاري تشغيل البوصلة… حرّك جوالك على شكل ٨ للمعايرة.', 'Starting the compass… move your phone in a figure 8 to calibrate.'))}
           </AppText>
         </Card>
       ) : (
         <View style={{ alignItems: 'center' }}>
-          <AppText variant="title" color={aligned ? t.primary : t.text}>{aligned ? 'أنت باتجاه القبلة' : `${Math.abs(Math.round(diff!))}°`}</AppText>
-          <AppText variant="caption">{aligned ? 'تقبّل الله' : diff! > 0 ? 'استدر يمينًا' : 'استدر يسارًا'}</AppText>
+          <AppText variant="title" color={aligned ? t.primary : t.text}>{aligned ? tr('أنت باتجاه القبلة', 'You are facing the Qibla') : `${Math.abs(Math.round(diff!))}°`}</AppText>
+          <AppText variant="caption">{aligned ? tr('تقبّل الله', 'May Allah accept') : diff! > 0 ? tr('استدر يمينًا', 'Turn right') : tr('استدر يسارًا', 'Turn left')}</AppText>
         </View>
       )}
 
       <Button
         kind="ghost"
-        title="تحديث موقعي"
+        title={tr('تحديث موقعي', 'Update my location')}
         icon="location"
         style={{ marginTop: space.lg }}
         onPress={async () => {
@@ -116,7 +118,7 @@ export default function QiblaScreen() {
           else setError(r.error);
         }}
       />
-      <AppText variant="caption" center style={{ marginTop: space.sm }}>ضع الجوال مستويًا وبعيدًا عن المعادن والمغناطيس.</AppText>
+      <AppText variant="caption" center style={{ marginTop: space.sm }}>{tr('ضع الجوال مستويًا وبعيدًا عن المعادن والمغناطيس.', 'Hold your phone flat, away from metal and magnets.')}</AppText>
     </Screen>
   );
 }

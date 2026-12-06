@@ -62,6 +62,8 @@ export interface Settings {
   asrHanafi: boolean;
   location?: SavedLocation;
   theme: ThemePref;
+  /** لغة الواجهة */
+  lang: 'ar' | 'en';
   /** إشعار النية: كم دقيقة بعد الفجر */
   niyyahOffsetMin: number;
   niyyahEnabled: boolean;
@@ -87,6 +89,7 @@ export const DEFAULT_SETTINGS: Settings = {
   calcMethod: 'UmmAlQura',
   asrHanafi: false,
   theme: 'system',
+  lang: 'ar',
   niyyahOffsetMin: 20,
   niyyahEnabled: true,
   mizanMode: 'afterIsha',
@@ -121,6 +124,8 @@ export interface Evidence {
   text: string;
   /** مثل: متفق عليه، رواه مسلم، [الإسراء: 23] */
   source: string;
+  /** ترجمة المعنى (تظهر في الواجهة الإنجليزية فقط) */
+  meaning?: string;
 }
 
 export interface IntentionContent {
@@ -135,6 +140,7 @@ export interface IntentionContent {
 export interface Dua {
   text: string;
   source: string;
+  meaning?: string;
 }
 
 export interface ReligiousTexts {
@@ -157,6 +163,8 @@ export interface Dhikr {
   count: number;
   source?: string;
   note?: string;
+  /** ترجمة المعنى (الواجهة الإنجليزية فقط) */
+  meaning?: string;
 }
 
 export interface DhikrCategory {

@@ -1,4 +1,5 @@
 import * as Location from 'expo-location';
+import { isEn, tr } from '@/i18n';
 import { Platform } from 'react-native';
 import type { SavedLocation } from '@/models/types';
 
@@ -8,7 +9,7 @@ export type LocationResult = { ok: true; location: SavedLocation } | { ok: false
 export async function locateMe(): Promise<LocationResult> {
   try {
     const perm = await Location.requestForegroundPermissionsAsync();
-    if (!perm.granted) return { ok: false, error: 'لم يُسمح بالوصول للموقع. تقدر تفعّله من إعدادات الجهاز.' };
+    if (!perm.granted) return { ok: false, error: tr('لم يُسمح بالوصول للموقع. تقدر تفعّله من إعدادات الجهاز.', 'Location access was not allowed. You can enable it in your device settings.') };
     const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
     const { latitude, longitude } = pos.coords;
     let label: string | undefined;
@@ -18,9 +19,9 @@ export async function locateMe(): Promise<LocationResult> {
         label = place?.city ?? place?.subregion ?? place?.region ?? undefined;
       } catch {}
     }
-    return { ok: true, location: { latitude, longitude, label: label ?? `${latitude.toFixed(2)}، ${longitude.toFixed(2)}` } };
+    return { ok: true, location: { latitude, longitude, label: label ?? `${latitude.toFixed(2)}${tr('، ', ', ')}${longitude.toFixed(2)}` } };
   } catch {
-    return { ok: false, error: 'تعذّر تحديد الموقع. حاول مرة ثانية.' };
+    return { ok: false, error: tr('تعذّر تحديد الموقع. حاول مرة ثانية.', 'Could not get your location. Please try again.') };
   }
 }
 

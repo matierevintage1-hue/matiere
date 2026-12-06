@@ -1,5 +1,7 @@
 // لقطة البيانات التي تعرضها الودجت (iOS وأندرويد). تُحسب محليًا وتُحفظ في الجهاز فقط.
 import { intentionLabel } from '@/content';
+import { placeLabel } from '@/content/cities';
+import { getLang, isEn, tr } from '@/i18n';
 import { addDays, hijriDate } from '@/lib/dates';
 import { computePrayerTimes, PRAYER_NAMES } from '@/lib/prayerTimes';
 import { PRAYER_KEYS, type DayLog, type Settings } from '@/models/types';
@@ -28,6 +30,8 @@ export interface WidgetSnapshot {
   adhkarMorning: boolean;
   adhkarEvening: boolean;
   place: string;
+  /** لغة التطبيق لنصوص الودجت */
+  lang: 'ar' | 'en';
 }
 
 export function buildSnapshot(settings: Settings, today: DayLog, now: Date = new Date()): WidgetSnapshot {
@@ -45,10 +49,11 @@ export function buildSnapshot(settings: Settings, today: DayLog, now: Date = new
     date: today.date,
     hijri: hijriDate(now),
     logged: Object.keys(today.prayers).length,
-    niyyah: today.intentions.map(id => intentionLabel(id, today.customIntention)).join('، '),
+    niyyah: today.intentions.map(id => intentionLabel(id, today.customIntention)).join(isEn() ? ', ' : '، '),
     adhkarMorning: today.adhkarMorning,
     adhkarEvening: today.adhkarEvening,
-    place: settings.location?.label ?? 'مكة المكرمة',
+    place: placeLabel(settings.location?.label) ?? tr('مكة المكرمة', 'Makkah'),
+    lang: getLang(),
   };
 }
 

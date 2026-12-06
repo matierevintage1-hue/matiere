@@ -1,5 +1,6 @@
 // استكمال الورد: حساب الصفحات (مصحف المدينة ٦٠٤ صفحات) من موضع القراءة.
 import { findJuz, findPage, getAyahCountInSurah, getPageMeta, getJuzMeta } from 'quran-meta/hafs';
+import { isEn } from '@/i18n';
 import type { Settings } from '@/models/types';
 
 export const TOTAL_PAGES = 604;
@@ -64,6 +65,7 @@ export function todayWird(settings: Pick<Settings, 'lastRead' | 'quranGoalPages'
 
 /** «صفحة واحدة / صفحتان / ٣ صفحات / ١٢ صفحة» */
 export function pagesLabel(n: number, num: (n: number) => string = String): string {
+  if (isEn()) return n === 1 ? '1 page' : `${n} pages`;
   if (n === 1) return 'صفحة واحدة';
   if (n === 2) return 'صفحتان';
   if (n >= 3 && n <= 10) return `${num(n)} صفحات`;

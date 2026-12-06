@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { isEn, tr } from '@/i18n';
 import { Platform } from 'react-native';
 import type { DayLog, Settings } from '@/models/types';
 import { intentionLabel } from '@/content';
@@ -25,7 +26,7 @@ export async function ensurePermission(ask = true): Promise<boolean> {
   if (!notificationsSupported) return false;
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: 'تذكيرات سكينة',
+      name: tr('تذكيرات سكينة', 'Sakeenah reminders'),
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
@@ -66,7 +67,7 @@ export async function rescheduleAll(settings: Settings, today: DayLog): Promise<
     const day = addDays(base, i);
     const times = computePrayerTimes(day, settings);
     if (settings.niyyahEnabled) {
-      at(new Date(times.fajr.getTime() + settings.niyyahOffsetMin * 60_000), 'صباح الخير 🌿', 'وش نيتك اليوم؟', '/niyyah');
+      at(new Date(times.fajr.getTime() + settings.niyyahOffsetMin * 60_000), tr('صباح الخير 🌿', 'Good morning 🌿'), tr('وش نيتك اليوم؟', 'What is your intention today?'), '/niyyah');
     }
     if (settings.mizanEnabled) {
       let t: Date;
@@ -76,7 +77,7 @@ export async function rescheduleAll(settings: Settings, today: DayLog): Promise<
         t = new Date(day);
         t.setHours(Math.floor(settings.mizanFixed / 60), settings.mizanFixed % 60, 0, 0);
       }
-      at(t, 'الميزان', 'دقيقة مع نفسك قبل النوم؟', '/mizan');
+      at(t, tr('الميزان', 'Mizan'), tr('دقيقة مع نفسك قبل النوم؟', 'A minute with yourself before sleep?'), '/mizan');
     }
   }
 
@@ -85,7 +86,7 @@ export async function rescheduleAll(settings: Settings, today: DayLog): Promise<
     if (min == null) continue;
     const t = new Date();
     t.setHours(Math.floor(min / 60), min % 60, 0, 0);
-    at(t, 'تذكير بنيتك', `«${intentionLabel(id, today.customIntention)}» — جدّد النية واحتسب.`, '/');
+    at(t, tr('تذكير بنيتك', 'Your intention'), tr(`«${intentionLabel(id, today.customIntention)}» — جدّد النية واحتسب.`, `“${intentionLabel(id, today.customIntention)}” — renew your intention and seek the reward.`), '/');
   }
 
   await Promise.all(jobs);

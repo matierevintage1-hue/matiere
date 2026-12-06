@@ -1,4 +1,5 @@
 import { router } from 'expo-router';
+import { isEn, tr } from '@/i18n';
 import React from 'react';
 import { View } from 'react-native';
 import { Icon } from '@/components/Icon';
@@ -16,7 +17,7 @@ export default function AdhkarTab() {
 
   return (
     <Screen>
-      <AppText variant="title" style={{ marginBottom: space.lg }}>الأذكار</AppText>
+      <AppText variant="title" style={{ marginBottom: space.lg }}>{tr('الأذكار', 'Adhkar')}</AppText>
       <View style={{ gap: space.sm }}>
         {ADHKAR.map(cat => {
           const { done, total } = categoryProgress(cat, day.adhkarProgress?.[cat.id]);
@@ -31,7 +32,7 @@ export default function AdhkarTab() {
                   <View style={{ flex: 1 }}>
                     <AppText variant="label">{cat.title}</AppText>
                     <AppText variant="caption">
-                      {complete ? 'أتممتها اليوم، تقبّل الله' : cat.id === suggested ? 'وقتها الآن' : `${total} ذكر`}
+                      {complete ? tr('أتممتها اليوم، تقبّل الله', 'Completed today — may Allah accept') : cat.id === suggested ? tr('وقتها الآن', 'Now is the time') : tr(`${total} ذكر`, `${total} adhkar`)}
                     </AppText>
                     <View style={{ height: 4, borderRadius: radius.pill, backgroundColor: t.surfaceAlt, marginTop: 6, overflow: 'hidden' }}>
                       <View style={{ height: 4, width: `${(done / total) * 100}%`, backgroundColor: t.primary }} />
@@ -44,7 +45,7 @@ export default function AdhkarTab() {
           );
         })}
       </View>
-      <AppText variant="caption" center style={{ marginTop: space.xl }}>المصدر: حصن المسلم للشيخ سعيد القحطاني</AppText>
+      <AppText variant="caption" center style={{ marginTop: space.xl }}>{tr('المصدر: حصن المسلم للشيخ سعيد القحطاني', 'Source: Hisn al-Muslim (Fortress of the Muslim) by Sa‘id al-Qahtani')}</AppText>
     </Screen>
   );
 }
