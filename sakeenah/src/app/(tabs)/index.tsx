@@ -47,6 +47,21 @@ export default function TodayScreen() {
         ) : null}
       </View>
 
+      {!settings.location ? (
+        <PressableScale onPress={() => router.push('/settings')} style={{ marginBottom: space.lg }}>
+          <Card>
+            <Row>
+              <Icon name="location" color={t.sand} />
+              <View style={{ flex: 1 }}>
+                <AppText variant="label">حدّد مدينتك</AppText>
+                <AppText variant="caption">المواقيت الحالية لمكة المكرمة</AppText>
+              </View>
+              <Icon name="chevron" color={t.muted} size={18} />
+            </Row>
+          </Card>
+        </PressableScale>
+      ) : null}
+
       {/* الميزان بعد العشاء */}
       {afterIsha && !day.reviewedAt ? (
         <PressableScale onPress={() => router.navigate('/mizan')} style={{ marginBottom: space.lg }}>

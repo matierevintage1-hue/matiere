@@ -4,6 +4,7 @@ import { Toggle } from '@/components/Toggle';
 import { Icon } from '@/components/Icon';
 import { AppText, Button, Card, Row, Screen, Section, Segmented, Stepper } from '@/components/ui';
 import { INTENTIONS } from '@/content';
+import { CITIES } from '@/content/cities';
 import { shareBackup } from '@/lib/backup';
 import { locateMe } from '@/lib/location';
 import { formatMinuteOfDay, formatTime } from '@/lib/dates';
@@ -35,6 +36,7 @@ export default function SettingsScreen() {
   const [locError, setLocError] = useState<string | null>(null);
   const [notifGranted, setNotifGranted] = useState<boolean | null>(null);
   const [showMethods, setShowMethods] = useState(false);
+  const [showCities, setShowCities] = useState(false);
 
   useEffect(() => {
     if (notificationsSupported) ensurePermission(false).then(setNotifGranted);
@@ -80,6 +82,25 @@ export default function SettingsScreen() {
           </Row>
           <Button kind="soft" title={locBusy ? 'جاري التحديد…' : 'استخدم موقعي الحالي'} onPress={useMyLocation} disabled={locBusy} icon="location" />
           {locError ? <AppText variant="caption" color={t.sand}>{locError}</AppText> : null}
+          <Button kind="ghost" title={showCities ? 'إخفاء المدن' : 'أو اختر مدينتك'} onPress={() => setShowCities(v => !v)} style={{ paddingVertical: 6 }} />
+          {showCities ? (
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+              {CITIES.map(([name, latitude, longitude]) => {
+                const on = settings.location?.label === name;
+                return (
+                  <Pressable
+                    key={name}
+                    accessibilityRole="radio"
+                    accessibilityState={{ selected: on }}
+                    onPress={() => { updateSettings({ location: { latitude, longitude, label: name } }); setShowCities(false); setLocError(null); }}
+                    style={[styles.city, { borderColor: on ? t.primary : t.border, backgroundColor: on ? t.primarySoft : 'transparent' }]}
+                  >
+                    <AppText variant="caption" color={on ? t.primary : t.text}>{name}</AppText>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
 
           <Pressable onPress={() => setShowMethods(v => !v)} accessibilityRole="button" style={[styles.rowBtn, { borderColor: t.border }]}>
             <View style={{ flex: 1 }}>
@@ -278,5 +299,6 @@ function TimeStepper({ value, onChange }: { value: number; onChange: (v: number)
 const styles = StyleSheet.create({
   rowBtn: { flexDirection: 'row', alignItems: 'center', borderTopWidth: StyleSheet.hairlineWidth, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: space.sm },
   option: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, paddingHorizontal: space.md, borderRadius: radius.sm },
+  city: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, borderWidth: 1 },
   timeBtn: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
 });
