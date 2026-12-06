@@ -1,5 +1,5 @@
 import { Rubik_400Regular, Rubik_500Medium, Rubik_700Bold, useFonts } from '@expo-google-fonts/rubik';
-import { BalooBhaijaan2_700Bold, BalooBhaijaan2_800ExtraBold } from '@expo-google-fonts/baloo-bhaijaan-2';
+import { ReemKufi_700Bold } from '@expo-google-fonts/reem-kufi';
 import { ScheherazadeNew_400Regular } from '@expo-google-fonts/scheherazade-new';
 import * as Notifications from 'expo-notifications';
 import { router, Stack } from 'expo-router';
@@ -29,7 +29,7 @@ function applyDocumentLang(lang: Lang) {
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({ Rubik_400Regular, Rubik_500Medium, Rubik_700Bold, BalooBhaijaan2_700Bold, BalooBhaijaan2_800ExtraBold, ScheherazadeNew_400Regular });
+  const [fontsLoaded] = useFonts({ Rubik_400Regular, Rubik_500Medium, Rubik_700Bold, ReemKufi_700Bold, ScheherazadeNew_400Regular });
   return (
     <SafeAreaProvider>
       <StoreProvider>

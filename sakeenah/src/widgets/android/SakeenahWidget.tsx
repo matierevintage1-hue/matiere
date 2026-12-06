@@ -10,7 +10,7 @@ type Hex = `#${string}`;
 const LIGHT = { bg: '#F3F6EF' as Hex, text: '#1E2B22' as Hex, muted: '#6E7F72' as Hex, primary: '#169B54' as Hex, sand: '#6B8A61' as Hex, chip: '#DCF0E1' as Hex };
 const DARK = { bg: '#17221B' as Hex, text: '#E9F0E6' as Hex, muted: '#93A595' as Hex, primary: '#4ADE80' as Hex, sand: '#A9BFA0' as Hex, chip: '#1C3A27' as Hex };
 const FONT = 'Rubik_400Regular';
-const BOLD = 'BalooBhaijaan2_700Bold';
+const BOLD = 'Rubik_700Bold';
 
 function View({ s, wide, c }: { s: WidgetSnapshot; wide: boolean; c: typeof LIGHT }) {
   const now = Date.now();

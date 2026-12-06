@@ -6,26 +6,19 @@ import { Icon } from '@/components/Icon';
 import { WirdCard } from '@/components/WirdCard';
 import { pagesLabel } from '@/lib/wird';
 import { PrayerRow } from '@/components/PrayerRow';
-import { AppText, Button, Card, Hero, IconBadge, PressableScale, Row, Screen, Section, Stepper, ToggleTile } from '@/components/ui';
+import { AppText, Button, Card, IconBadge, PressableScale, Row, Screen, Section, Stepper, ToggleTile } from '@/components/ui';
 import { intentionById, intentionLabel } from '@/content';
 import { placeLabel } from '@/content/cities';
-import { durationText, formatTime, gregorianDate, hijriDate } from '@/lib/dates';
+import { gregorianDate, hijriDate } from '@/lib/dates';
 import { SeasonCards } from '@/components/SeasonCards';
+import { DayBoard } from '@/components/DayBoard';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { pendingQada } from '@/lib/qada';
 import { useTodayPrayerTimes } from '@/lib/hooks';
-import { PRAYER_NAMES } from '@/lib/prayerTimes';
 import { PRAYER_KEYS } from '@/models/types';
 import { useStore, useToday } from '@/storage/store';
-import { radius, softShadow, space, useTheme } from '@/theme';
+import { radius, space, useTheme } from '@/theme';
 
-function greeting(h: number) {
-  if (h < 5) return tr('ليلة طيبة', 'Peaceful night');
-  if (h < 12) return tr('صباح الخير', 'Good morning');
-  if (h < 17) return tr('نهارك سعيد', 'Good afternoon');
-  return tr('مساء الخير', 'Good evening');
-}
-
-const untilText = durationText;
 
 export default function TodayScreen() {
   const t = useTheme();
@@ -33,38 +26,30 @@ export default function TodayScreen() {
   const { day, update } = useToday();
   const { times, next, now } = useTodayPrayerTimes();
   const afterIsha = now >= times.isha;
+  const insets = useSafeAreaInsets();
 
   return (
     <Screen>
-      {/* الترويسة */}
-      <Row style={{ justifyContent: 'space-between', marginBottom: space.xs }}>
-        <AppText variant="caption" weight="medium" style={{ flex: 1 }}>{gregorianDate(now)} · {hijriDate(now)}</AppText>
-        <QuickToggles />
-      </Row>
-      <AppText variant="title" style={{ marginBottom: space.md }}>{greeting(now.getHours())}</AppText>
-
-      {next ? (
-        <Hero style={{ marginBottom: space.lg }}>
-          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
-            <View style={{ flex: 1 }}>
-              <AppText variant="caption" weight="medium" color="rgba(255,255,255,0.85)">{tr('الصلاة القادمة', 'Next prayer')}</AppText>
-              <AppText variant="title" color="#FFFFFF" style={{ fontSize: 40, lineHeight: 54 }}>{PRAYER_NAMES[next]}</AppText>
-            </View>
-            <View style={{ backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6 }}>
-              <AppText variant="label" weight="bold" color="#FFFFFF">{formatTime(times[next])}</AppText>
-            </View>
-          </Row>
-          <Row style={{ marginTop: space.sm }}>
-            <Icon name="clock" size={16} color="#FFFFFF" />
-            <AppText variant="label" color="#FFFFFF">
-              {tr('بعد ', 'In ')}{untilText(times[next].getTime() - now.getTime())}
-            </AppText>
-            {settings.location?.label ? (
-              <AppText variant="caption" color="rgba(255,255,255,0.85)" numberOfLines={1} style={{ flex: 1 }}>· {placeLabel(settings.location.label)}</AppText>
-            ) : null}
-          </Row>
-        </Hero>
-      ) : null}
+      {/* لوحة اليوم */}
+      <View style={{ marginHorizontal: -space.lg, marginTop: -(insets.top + space.lg), marginBottom: space.lg }}>
+        <DayBoard
+          times={times}
+          now={now}
+          next={next}
+          top={
+            <Row style={{ justifyContent: 'space-between', paddingTop: insets.top + space.sm }}>
+              <View style={{ flex: 1 }}>
+                <AppText variant="label" weight="bold" color="#FFFFFF">{hijriDate(now)}</AppText>
+                <AppText variant="caption" color="rgba(255,255,255,0.72)">
+                  {gregorianDate(now)}
+                  {settings.location?.label ? `، ${placeLabel(settings.location.label)}` : ''}
+                </AppText>
+              </View>
+              <QuickToggles />
+            </Row>
+          }
+        />
+      </View>
 
       {!settings.location ? (
         <PressableScale onPress={() => router.push('/settings')} style={{ marginBottom: space.lg }}>
@@ -111,9 +96,9 @@ export default function TodayScreen() {
             key={x.href}
             onPress={() => router.push(x.href as never)}
             accessibilityRole="button"
-            style={[{ flex: 1, alignItems: 'center', gap: 6, paddingVertical: space.md, borderRadius: radius.lg, backgroundColor: t.surface }, softShadow(t)]}
+            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.md, borderRadius: radius.md, backgroundColor: t.surface }}
           >
-            <IconBadge name={x.icon} size={42} />
+            <IconBadge name={x.icon} size={36} />
             <AppText variant="caption" weight="medium">{x.label}</AppText>
           </PressableScale>
         ))}
@@ -207,7 +192,7 @@ export default function TodayScreen() {
 function QuickToggles() {
   const t = useTheme();
   const { settings, updateSettings } = useStore();
-  const btn = { width: 36, height: 36, borderRadius: 18, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.surface, ...softShadow(t) };
+  const btn = { width: 36, height: 36, borderRadius: 18, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: 'rgba(255,255,255,0.18)' };
   return (
     <Row gap={6}>
       <PressableScale
@@ -216,7 +201,7 @@ function QuickToggles() {
         onPress={() => updateSettings({ theme: t.scheme === 'dark' ? 'light' : 'dark' })}
         style={btn}
       >
-        <Icon name={t.scheme === 'dark' ? 'sun' : 'moon'} size={18} color={t.primary} />
+        <Icon name={t.scheme === 'dark' ? 'sun' : 'moon'} size={18} color="#FFFFFF" />
       </PressableScale>
       <PressableScale
         accessibilityRole="button"
@@ -224,7 +209,7 @@ function QuickToggles() {
         onPress={() => updateSettings({ lang: settings.lang === 'en' ? 'ar' : 'en' })}
         style={btn}
       >
-        <AppText variant="caption" weight="bold" color={t.primary}>{isEn() ? 'ع' : 'EN'}</AppText>
+        <AppText variant="caption" weight="bold" color="#FFFFFF">{isEn() ? 'ع' : 'EN'}</AppText>
       </PressableScale>
     </Row>
   );

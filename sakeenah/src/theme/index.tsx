@@ -31,60 +31,52 @@ export type Accent = 'green' | 'mint' | 'sky' | 'indigo' | 'violet' | 'pink' | '
 // أخضر مشرق مع ألوان مبهجة — بأسلوب نظيف (Apple/Uber). لا أحمر في أي مكان.
 const light: Palette = {
   scheme: 'light',
-  bg: '#F4F6F3',
-  surface: '#FFFFFF',
-  surfaceAlt: '#ECF0EA',
-  border: '#E3E8E0',
-  text: '#0D1A12',
-  muted: '#6A776E',
-  primary: '#0FA958',
-  primarySoft: '#DDF5E7',
+  bg: '#FFFFFF',
+  surface: '#F3F5F2',
+  surfaceAlt: '#E8EBE6',
+  border: '#E4E7E2',
+  text: '#0F1410',
+  muted: '#687068',
+  primary: '#0A9E4F',
+  primarySoft: '#E2F5E9',
   onPrimary: '#FFFFFF',
-  sand: '#5E8A55',
-  sandSoft: '#E8F1E2',
+  sand: '#4F7A47',
+  sandSoft: '#F3F5F2',
   gentle: '#8A8F9C',
   gentleSoft: '#ECEDF0',
-  accent: { green: '#0FA958', mint: '#10B9A0', sky: '#2E8CF0', indigo: '#5B6CF0', violet: '#9B5DE5', pink: '#EC5FA8', sun: '#F5A300', orange: '#FF8A3D', teal: '#0BA5C4' },
-  accentSoft: { green: '#DDF5E7', mint: '#D9F6F0', sky: '#DEEDFD', indigo: '#E4E7FD', violet: '#EFE5FB', pink: '#FCE4F0', sun: '#FFF1CC', orange: '#FFE8D8', teal: '#D8F2F8' },
-  hero: ['#12C26A', '#0A8F6C'],
-  shadow: '#0D1A12',
+  accent: { green: '#0A9E4F', mint: '#0A9E4F', sky: '#0A9E4F', indigo: '#0A9E4F', violet: '#0A9E4F', pink: '#0A9E4F', sun: '#E8A200', orange: '#E8A200', teal: '#0A9E4F' },
+  accentSoft: { green: '#E2F5E9', mint: '#E2F5E9', sky: '#E2F5E9', indigo: '#E2F5E9', violet: '#E2F5E9', pink: '#E2F5E9', sun: '#FFF3CF', orange: '#FFF3CF', teal: '#E2F5E9' },
+  hero: ['#0A9E4F', '#0A9E4F'],
+  shadow: '#0F1410',
 };
 
 const dark: Palette = {
   scheme: 'dark',
   bg: '#000000',
-  surface: '#14181A',
-  surfaceAlt: '#1E2427',
-  border: '#262E31',
-  text: '#F2F5F1',
-  muted: '#8E9A93',
-  primary: '#34E089',
-  primarySoft: '#123222',
-  onPrimary: '#04210F',
+  surface: '#141714',
+  surfaceAlt: '#1F231F',
+  border: '#242824',
+  text: '#F3F6F2',
+  muted: '#8D978E',
+  primary: '#2BD47A',
+  primarySoft: '#0F2C1C',
+  onPrimary: '#03200F',
   sand: '#A9C79E',
-  sandSoft: '#1E2A22',
+  sandSoft: '#141714',
   gentle: '#A3A8B4',
   gentleSoft: '#24272D',
-  accent: { green: '#34E089', mint: '#3EE0C5', sky: '#5AAEFF', indigo: '#8C98FF', violet: '#B98CF5', pink: '#F58CC4', sun: '#FFC53D', orange: '#FFA166', teal: '#3CC8E6' },
-  accentSoft: { green: '#123222', mint: '#0F302B', sky: '#132A42', indigo: '#1D2247', violet: '#2A1C3F', pink: '#3A1A2D', sun: '#3A2C08', orange: '#3A2412', teal: '#0E2E37' },
-  hero: ['#0E7A4A', '#0B5A52'],
+  accent: { green: '#2BD47A', mint: '#2BD47A', sky: '#2BD47A', indigo: '#2BD47A', violet: '#2BD47A', pink: '#2BD47A', sun: '#FFC233', orange: '#FFC233', teal: '#2BD47A' },
+  accentSoft: { green: '#0F2C1C', mint: '#0F2C1C', sky: '#0F2C1C', indigo: '#0F2C1C', violet: '#0F2C1C', pink: '#0F2C1C', sun: '#33280A', orange: '#33280A', teal: '#0F2C1C' },
+  hero: ['#0B7F43', '#0B7F43'],
   shadow: '#000000',
 };
-
-/** لون مبهج ثابت لكل أيقونة/قسم */
-export const ICON_ACCENT: Record<string, Accent> = {
-  today: 'green', compass: 'sky', mosque: 'teal', beads: 'violet', quran: 'green', book: 'indigo', hand: 'pink',
-  check: 'mint', star: 'sun', chart: 'indigo', widget: 'orange', settings: 'teal', sun: 'sun', moon: 'indigo',
-  scale: 'violet', leaf: 'green', location: 'sky', bell: 'orange', heart: 'pink', sparkle: 'sun', play: 'green',
-};
-export const accentOf = (icon: string): Accent => ICON_ACCENT[icon] ?? 'green';
 
 export const FONTS = {
   regular: 'Rubik_400Regular',
   medium: 'Rubik_500Medium',
   bold: 'Rubik_700Bold',
-  display: 'BalooBhaijaan2_700Bold',
-  displayHeavy: 'BalooBhaijaan2_800ExtraBold',
+  display: 'Rubik_700Bold',
+  displayHeavy: 'ReemKufi_700Bold',
   quran: 'ScheherazadeNew_400Regular',
 };
 
@@ -102,10 +94,5 @@ export function ThemeProvider({ pref, children }: { pref: ThemePref; children: R
 export const useTheme = () => useContext(ThemeContext);
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 12, md: 16, lg: 24, pill: 999 };
+export const radius = { sm: 10, md: 14, lg: 18, pill: 999 };
 
-/** ظل ناعم بأسلوب iOS */
-export const softShadow = (t: Palette, depth = 1) =>
-  t.scheme === 'dark'
-    ? {}
-    : { shadowColor: t.shadow, shadowOpacity: 0.06 * depth, shadowRadius: 14 * depth, shadowOffset: { width: 0, height: 4 * depth }, elevation: 2 * depth };

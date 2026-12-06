@@ -90,7 +90,7 @@
         {
           "fonts": [
             "./node_modules/@expo-google-fonts/rubik/400Regular/Rubik_400Regular.ttf",
-            "./node_modules/@expo-google-fonts/baloo-bhaijaan-2/700Bold/BalooBhaijaan2_700Bold.ttf"
+            "./node_modules/@expo-google-fonts/rubik/700Bold/Rubik_700Bold.ttf"
           ],
           "widgets": [
             {

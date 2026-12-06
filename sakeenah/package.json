@@ -4,8 +4,8 @@
   "main": "index.ts",
   "dependencies": {
     "@bacons/apple-targets": "^5.0.0",
-    "@expo-google-fonts/baloo-bhaijaan-2": "^0.4.2",
     "@expo-google-fonts/ibm-plex-sans-arabic": "^0.4.2",
+    "@expo-google-fonts/reem-kufi": "^0.4.2",
     "@expo-google-fonts/rubik": "^0.4.2",
     "@expo-google-fonts/scheherazade-new": "^0.4.3",
     "@react-native-async-storage/async-storage": "2.2.0",
