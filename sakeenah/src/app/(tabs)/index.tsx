@@ -12,6 +12,7 @@ import { placeLabel } from '@/content/cities';
 import { gregorianDate, hijriDate } from '@/lib/dates';
 import { SeasonCards } from '@/components/SeasonCards';
 import { DayBoard } from '@/components/DayBoard';
+import { PlantCard } from '@/components/PlantCard';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { pendingQada } from '@/lib/qada';
 import { useTodayPrayerTimes } from '@/lib/hooks';
@@ -137,6 +138,7 @@ export default function TodayScreen() {
 
       {/* الصلوات */}
       <Section title={tr('صلواتي', 'My prayers')}>
+        <PlantCard />
         <Card style={{ paddingVertical: space.xs }}>
           {PRAYER_KEYS.map(p => (
             <PrayerRow

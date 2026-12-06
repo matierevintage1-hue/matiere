@@ -22,6 +22,7 @@ export default function MoreScreen() {
       </Section>
       <Section title={tr('أنا', 'Me')}>
         <Card style={{ paddingVertical: 0 }}>
+          <NavRow icon="leaf" title={tr('حديقتي', 'My garden')} sub={tr('كل صلاة تزرع زرعة، والخمس تُزهر', 'Every prayer grows a plant; all five make it bloom')} onPress={() => router.push('/garden')} />
           <NavRow icon="chart" title={tr('رحلتي', 'My journey')} sub={tr('نتائجك وملاحظات عن عاداتك', 'Your scores and insights about your habits')} onPress={() => router.push('/journey')} />
           <NavRow icon="widget" title={tr('الودجت والمحفظة', 'Widgets & Wallet')} sub={tr('شاشة القفل والشاشة الرئيسية وApple Wallet', 'Lock screen, home screen and Apple Wallet')} onPress={() => router.push('/widgets')} />
           <NavRow icon="settings" title={tr('الإعدادات', 'Settings')} sub={tr('المواقيت، التنبيهات، المظهر، اللغة، بياناتك', 'Prayer times, notifications, appearance, language, your data')} onPress={() => router.push('/settings')} last />
