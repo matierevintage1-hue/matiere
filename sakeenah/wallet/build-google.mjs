@@ -63,7 +63,7 @@ for (const id of ['morning', 'evening']) {
     id: objectId,
     classId,
     state: 'ACTIVE',
-    hexBackgroundColor: id === 'morning' ? '#4F7A63' : '#23302A',
+    hexBackgroundColor: id === 'morning' ? '#169B54' : '#4D6846',
     cardTitle: ar('سكينة'),
     header: ar(cat.title),
     subheader: ar(id === 'morning' ? 'بعد الفجر' : 'بعد العصر'),

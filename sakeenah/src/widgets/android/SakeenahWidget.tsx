@@ -7,8 +7,8 @@ import { formatTime } from '@/lib/dates';
 import { dhikrForHour, nextPrayer, type WidgetSnapshot } from '../snapshot';
 
 type Hex = `#${string}`;
-const LIGHT = { bg: '#F6F3EC' as Hex, text: '#23302A' as Hex, muted: '#7A857E' as Hex, primary: '#4F7A63' as Hex, sand: '#B8925A' as Hex, chip: '#E1EBE3' as Hex };
-const DARK = { bg: '#1C2420' as Hex, text: '#ECE9E1' as Hex, muted: '#98A39C' as Hex, primary: '#86B89A' as Hex, sand: '#D4B07A' as Hex, chip: '#25362D' as Hex };
+const LIGHT = { bg: '#F3F6EF' as Hex, text: '#1E2B22' as Hex, muted: '#6E7F72' as Hex, primary: '#169B54' as Hex, sand: '#6B8A61' as Hex, chip: '#DCF0E1' as Hex };
+const DARK = { bg: '#17221B' as Hex, text: '#E9F0E6' as Hex, muted: '#93A595' as Hex, primary: '#4ADE80' as Hex, sand: '#A9BFA0' as Hex, chip: '#1C3A27' as Hex };
 const FONT = 'IBMPlexSansArabic_400Regular';
 const BOLD = 'IBMPlexSansArabic_700Bold';
 

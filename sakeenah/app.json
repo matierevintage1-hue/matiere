@@ -23,7 +23,7 @@
     "android": {
       "package": "com.sakeenah.app",
       "adaptiveIcon": {
-        "backgroundColor": "#EEF2EA",
+        "backgroundColor": "#E6EEDF",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -55,9 +55,9 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
-          "backgroundColor": "#F6F3EC",
+          "backgroundColor": "#F3F6EF",
           "dark": {
-            "backgroundColor": "#141A17"
+            "backgroundColor": "#0F1712"
           }
         }
       ],

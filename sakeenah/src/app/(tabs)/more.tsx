@@ -12,6 +12,7 @@ export default function MoreScreen() {
           <NavRow icon="compass" title="القبلة" sub="بوصلة باتجاه الكعبة" onPress={() => router.push('/qibla')} />
           <NavRow icon="mosque" title="المساجد القريبة" sub="أقرب المساجد حولك مع الاتجاهات" onPress={() => router.push('/mosques')} />
           <NavRow icon="beads" title="السبحة" sub="عدّاد تسبيح مع اهتزاز" onPress={() => router.push('/tasbeeh')} />
+          <NavRow icon="quran" title="استكمال الورد" sub="تابع وردك من حيث توقفت وتقدّم ختمتك" onPress={() => router.push('/wird')} />
           <NavRow icon="star" title="أسماء الله الحسنى" onPress={() => router.push('/names')} last />
         </Card>
       </Section>

@@ -39,9 +39,9 @@ for (const id of ['morning', 'evening']) {
     organizationName: 'سكينة',
     description: cat.title,
     logoText: 'سكينة',
-    foregroundColor: 'rgb(246, 243, 236)',
-    backgroundColor: id === 'morning' ? 'rgb(79, 122, 99)' : 'rgb(35, 48, 42)',
-    labelColor: 'rgb(227, 201, 142)',
+    foregroundColor: 'rgb(255, 255, 255)',
+    backgroundColor: id === 'morning' ? 'rgb(22, 155, 84)' : 'rgb(77, 104, 70)',
+    labelColor: 'rgb(214, 240, 200)',
     sharingProhibited: false,
     generic: {
       primaryFields: [{ key: 'title', label: id === 'morning' ? 'بعد الفجر' : 'بعد العصر', value: cat.title }],

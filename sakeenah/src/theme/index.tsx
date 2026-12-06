@@ -20,37 +20,37 @@ export interface Palette {
   gentleSoft: string;
 }
 
-// ألوان هادئة: أخضر مريمي وتدرجات رملية. لا أحمر في أي مكان.
+// أخضر مشرق مع تدرجات المريمية (sage). لا أحمر في أي مكان.
 const light: Palette = {
   scheme: 'light',
-  bg: '#F6F3EC',
+  bg: '#F3F6EF',
   surface: '#FFFFFF',
-  surfaceAlt: '#EFEBE1',
-  border: '#E4DED0',
-  text: '#23302A',
-  muted: '#7A857E',
-  primary: '#4F7A63',
-  primarySoft: '#E1EBE3',
+  surfaceAlt: '#E7EEE1',
+  border: '#D8E2D0',
+  text: '#1E2B22',
+  muted: '#6E7F72',
+  primary: '#169B54',
+  primarySoft: '#DCF0E1',
   onPrimary: '#FFFFFF',
-  sand: '#B8925A',
-  sandSoft: '#F3E8D6',
+  sand: '#6B8A61',
+  sandSoft: '#E6EEDF',
   gentle: '#8A8F9C',
   gentleSoft: '#ECEDF0',
 };
 
 const dark: Palette = {
   scheme: 'dark',
-  bg: '#141A17',
-  surface: '#1C2420',
-  surfaceAlt: '#232D28',
-  border: '#2C3832',
-  text: '#ECE9E1',
-  muted: '#98A39C',
-  primary: '#86B89A',
-  primarySoft: '#25362D',
-  onPrimary: '#10201A',
-  sand: '#D4B07A',
-  sandSoft: '#352D21',
+  bg: '#0F1712',
+  surface: '#17221B',
+  surfaceAlt: '#1E2C23',
+  border: '#283A2E',
+  text: '#E9F0E6',
+  muted: '#93A595',
+  primary: '#4ADE80',
+  primarySoft: '#1C3A27',
+  onPrimary: '#08210F',
+  sand: '#A9BFA0',
+  sandSoft: '#26332A',
   gentle: '#A3A8B4',
   gentleSoft: '#2A2D33',
 };

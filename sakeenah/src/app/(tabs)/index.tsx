@@ -2,6 +2,8 @@ import { router } from 'expo-router';
 import React from 'react';
 import { View } from 'react-native';
 import { Icon } from '@/components/Icon';
+import { WirdCard } from '@/components/WirdCard';
+import { pagesLabel } from '@/lib/wird';
 import { PrayerRow } from '@/components/PrayerRow';
 import { AppText, Button, Card, PressableScale, Row, Screen, Section, Stepper, ToggleTile } from '@/components/ui';
 import { intentionById, intentionLabel } from '@/content';
@@ -162,13 +164,14 @@ export default function TodayScreen() {
           <Button kind="ghost" title="اقرأ أذكار الصباح" onPress={() => router.push('/adhkar/morning')} style={{ flex: 1, paddingVertical: 6 }} />
           <Button kind="ghost" title="اقرأ أذكار المساء" onPress={() => router.push('/adhkar/evening')} style={{ flex: 1, paddingVertical: 6 }} />
         </Row>
-        <Card>
+        <WirdCard />
+        <Card style={{ marginTop: space.sm }}>
           <Row style={{ justifyContent: 'space-between' }}>
             <Row>
               <Icon name="quran" color={day.quranPages >= settings.quranGoalPages ? t.primary : t.muted} />
               <View>
-                <AppText variant="label">ورد القرآن</AppText>
-                <AppText variant="caption">الهدف {settings.quranGoalPages} صفحات</AppText>
+                <AppText variant="label">صفحات اليوم</AppText>
+                <AppText variant="caption">الهدف {pagesLabel(settings.quranGoalPages)}</AppText>
               </View>
             </Row>
             <Stepper value={day.quranPages} onChange={v => update({ quranPages: v })} suffix="ص" />

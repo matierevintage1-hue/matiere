@@ -77,6 +77,8 @@ export interface Settings {
   quranFontSize: number;
   /** آخر موضع قراءة */
   lastRead?: { surah: number; ayah: number };
+  /** عدد الختمات المكتملة */
+  khatmat?: number;
   tasbeeh: { phrase: number; target: number; count: number; total: number };
   haptics: boolean;
 }

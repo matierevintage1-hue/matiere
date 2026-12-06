@@ -1,10 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Icon } from '@/components/Icon';
 import { AppText, Button, Row, Screen } from '@/components/ui';
 import { arabicNumber, BISMILLAH, surah } from '@/content/quran';
 import { useStore } from '@/storage/store';
+import { useWird } from '@/lib/useWird';
+import { pageOf, pagesLabel } from '@/lib/wird';
 import { FONTS, radius, space, useTheme } from '@/theme';
 
 const CHUNK = 8; // آيات في كل فقرة
@@ -25,7 +27,25 @@ export default function SurahReader() {
   // الفاتحة: البسملة هي الآية الأولى. التوبة: بلا بسملة.
   const showBismillah = id !== 1 && id !== 9;
 
-  const mark = (ayah: number) => updateSettings({ lastRead: { surah: id, ayah } });
+  const wird = useWird();
+  const target = wird.info.done ? null : wird.info.end;
+  const targetHere = target && target.surah === id ? target.ayah : null;
+  const [toast, setToast] = useState<string | null>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const h = setTimeout(() => setToast(null), 2600);
+    return () => clearTimeout(h);
+  }, [toast]);
+
+  const mark = (ayah: number) => {
+    const wasDone = wird.info.done;
+    const added = wird.markRead({ surah: id, ayah });
+    const total = wird.pagesToday + added;
+    if (id === 114 && ayah === s.verses.length) setToast('ختمت القرآن، تقبّل الله منك');
+    else if (added && !wasDone && total >= wird.goal) setToast(`أتممت وردك اليوم: ${pagesLabel(total, arabicNumber)}`);
+    else if (added) setToast(`أُضيفت ${pagesLabel(added, arabicNumber)} إلى ورد اليوم`);
+    else setToast(`حُفظ موضعك: الآية ${arabicNumber(ayah)}`);
+  };
   const setSize = (d: number) => updateSettings({ quranFontSize: Math.max(18, Math.min(40, size + d)) });
 
   return (
@@ -64,7 +84,7 @@ export default function SurahReader() {
               <Text style={{ fontFamily: FONTS.quran, fontSize: 26, lineHeight: 44, color: t.sand }}>سورة {s.name}</Text>
             </View>
             <AppText variant="caption" style={{ marginTop: space.sm }}>
-              {s.type === 'meccan' ? 'مكية' : 'مدنية'} · {arabicNumber(s.total_verses)} آية · اضغط على آية لحفظ موضعك
+              {s.type === 'meccan' ? 'مكية' : 'مدنية'} · {arabicNumber(s.total_verses)} آية · اضغط على آخر آية قرأتها ليُحسب وردك
             </AppText>
             {showBismillah ? (
               <Text style={{ fontFamily: FONTS.quran, fontSize: size, lineHeight: size * 2, color: t.text, marginTop: space.md }}>{BISMILLAH}</Text>
@@ -76,6 +96,7 @@ export default function SurahReader() {
             {s.verses.slice(c * CHUNK, c * CHUNK + CHUNK).map(v => (
               <Text key={v.id} onPress={() => mark(v.id)} style={marked === v.id ? { backgroundColor: t.sandSoft } : undefined} suppressHighlighting>
                 {v.text}
+                {targetHere === v.id ? <Text style={{ color: t.primary, fontFamily: FONTS.bold, fontSize: size * 0.5 }}>{' ◂ نهاية الورد '}</Text> : null}
                 <Text style={{ color: t.sand }}>{` ﴿${arabicNumber(v.id)}﴾ `}</Text>
               </Text>
             ))}
@@ -88,10 +109,12 @@ export default function SurahReader() {
           </Row>
         }
       />
-      {marked ? (
-        <View pointerEvents="none" style={[styles.badge, { backgroundColor: t.surface, borderColor: t.border }]}>
-          <Icon name="quran" size={16} color={t.sand} />
-          <AppText variant="caption">موضعك: الآية {arabicNumber(marked)}</AppText>
+      {toast || marked ? (
+        <View pointerEvents="none" style={[styles.badge, { backgroundColor: toast ? t.primary : t.surface, borderColor: toast ? t.primary : t.border }]}>
+          <Icon name={toast ? 'check' : 'quran'} size={16} color={toast ? t.onPrimary : t.sand} />
+          <AppText variant="caption" color={toast ? t.onPrimary : undefined}>
+            {toast ?? `موضعك: الآية ${arabicNumber(marked!)} · ص ${arabicNumber(pageOf({ surah: id, ayah: marked! }))} · اليوم ${arabicNumber(wird.pagesToday)} من ${arabicNumber(wird.goal)}`}
+          </AppText>
         </View>
       ) : null}
     </Screen>
