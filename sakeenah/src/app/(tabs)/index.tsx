@@ -6,15 +6,17 @@ import { Icon } from '@/components/Icon';
 import { WirdCard } from '@/components/WirdCard';
 import { pagesLabel } from '@/lib/wird';
 import { PrayerRow } from '@/components/PrayerRow';
-import { AppText, Button, Card, PressableScale, Row, Screen, Section, Stepper, ToggleTile } from '@/components/ui';
+import { AppText, Button, Card, Hero, IconBadge, PressableScale, Row, Screen, Section, Stepper, ToggleTile } from '@/components/ui';
 import { intentionById, intentionLabel } from '@/content';
 import { placeLabel } from '@/content/cities';
-import { gregorianDate, hijriDate } from '@/lib/dates';
+import { durationText, formatTime, gregorianDate, hijriDate } from '@/lib/dates';
+import { SeasonCards } from '@/components/SeasonCards';
+import { pendingQada } from '@/lib/qada';
 import { useTodayPrayerTimes } from '@/lib/hooks';
 import { PRAYER_NAMES } from '@/lib/prayerTimes';
 import { PRAYER_KEYS } from '@/models/types';
 import { useStore, useToday } from '@/storage/store';
-import { radius, space, useTheme } from '@/theme';
+import { radius, softShadow, space, useTheme } from '@/theme';
 
 function greeting(h: number) {
   if (h < 5) return tr('ليلة طيبة', 'Peaceful night');
@@ -23,12 +25,7 @@ function greeting(h: number) {
   return tr('مساء الخير', 'Good evening');
 }
 
-function untilText(ms: number) {
-  const m = Math.max(0, Math.round(ms / 60_000));
-  if (m < 60) return tr(`${m} د`, `${m} min`);
-  const h = Math.floor(m / 60);
-  return m % 60 ? tr(`${h} س ${m % 60} د`, `${h}h ${m % 60}m`) : tr(`${h} س`, `${h}h`);
-}
+const untilText = durationText;
 
 export default function TodayScreen() {
   const t = useTheme();
@@ -40,19 +37,34 @@ export default function TodayScreen() {
   return (
     <Screen>
       {/* الترويسة */}
-      <View style={{ marginBottom: space.xl }}>
-        <Row style={{ justifyContent: 'space-between' }}>
-          <AppText variant="caption" style={{ flex: 1 }}>{gregorianDate(now)} · {hijriDate(now)}</AppText>
-          <QuickToggles />
-        </Row>
-        <AppText variant="title">{greeting(now.getHours())}</AppText>
-        {next ? (
-          <AppText variant="caption" color={t.primary}>
-            {tr(`${PRAYER_NAMES[next]} بعد `, `${PRAYER_NAMES[next]} in `)}{untilText(times[next].getTime() - now.getTime())}
-            {settings.location?.label ? ` · ${placeLabel(settings.location.label)}` : ''}
-          </AppText>
-        ) : null}
-      </View>
+      <Row style={{ justifyContent: 'space-between', marginBottom: space.xs }}>
+        <AppText variant="caption" weight="medium" style={{ flex: 1 }}>{gregorianDate(now)} · {hijriDate(now)}</AppText>
+        <QuickToggles />
+      </Row>
+      <AppText variant="title" style={{ marginBottom: space.md }}>{greeting(now.getHours())}</AppText>
+
+      {next ? (
+        <Hero style={{ marginBottom: space.lg }}>
+          <Row style={{ justifyContent: 'space-between', alignItems: 'flex-start' }}>
+            <View style={{ flex: 1 }}>
+              <AppText variant="caption" weight="medium" color="rgba(255,255,255,0.85)">{tr('الصلاة القادمة', 'Next prayer')}</AppText>
+              <AppText variant="title" color="#FFFFFF" style={{ fontSize: 40, lineHeight: 54 }}>{PRAYER_NAMES[next]}</AppText>
+            </View>
+            <View style={{ backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 6 }}>
+              <AppText variant="label" weight="bold" color="#FFFFFF">{formatTime(times[next])}</AppText>
+            </View>
+          </Row>
+          <Row style={{ marginTop: space.sm }}>
+            <Icon name="clock" size={16} color="#FFFFFF" />
+            <AppText variant="label" color="#FFFFFF">
+              {tr('بعد ', 'In ')}{untilText(times[next].getTime() - now.getTime())}
+            </AppText>
+            {settings.location?.label ? (
+              <AppText variant="caption" color="rgba(255,255,255,0.85)" numberOfLines={1} style={{ flex: 1 }}>· {placeLabel(settings.location.label)}</AppText>
+            ) : null}
+          </Row>
+        </Hero>
+      ) : null}
 
       {!settings.location ? (
         <PressableScale onPress={() => router.push('/settings')} style={{ marginBottom: space.lg }}>
@@ -85,6 +97,8 @@ export default function TodayScreen() {
         </PressableScale>
       ) : null}
 
+      <SeasonCards />
+
       {/* اختصارات */}
       <Row gap={space.sm} style={{ marginBottom: space.xl }}>
         {[
@@ -97,10 +111,10 @@ export default function TodayScreen() {
             key={x.href}
             onPress={() => router.push(x.href as never)}
             accessibilityRole="button"
-            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.md, borderRadius: radius.md, backgroundColor: t.surface, borderWidth: 0.5, borderColor: t.border }}
+            style={[{ flex: 1, alignItems: 'center', gap: 6, paddingVertical: space.md, borderRadius: radius.lg, backgroundColor: t.surface }, softShadow(t)]}
           >
-            <Icon name={x.icon} color={t.primary} />
-            <AppText variant="caption">{x.label}</AppText>
+            <IconBadge name={x.icon} size={42} />
+            <AppText variant="caption" weight="medium">{x.label}</AppText>
           </PressableScale>
         ))}
       </Row>
@@ -159,6 +173,8 @@ export default function TodayScreen() {
         </Card>
       </Section>
 
+      <QadaHifzRow />
+
       {/* الأذكار والورد */}
       <Section title={tr('أذكاري وورد القرآن', 'Adhkar & Quran')}>
         <Row gap={space.sm} style={{ alignItems: 'stretch', marginBottom: space.sm }}>
@@ -191,7 +207,7 @@ export default function TodayScreen() {
 function QuickToggles() {
   const t = useTheme();
   const { settings, updateSettings } = useStore();
-  const btn = { width: 36, height: 36, borderRadius: 18, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.surface, borderWidth: 0.5, borderColor: t.border };
+  const btn = { width: 36, height: 36, borderRadius: 18, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.surface, ...softShadow(t) };
   return (
     <Row gap={6}>
       <PressableScale
@@ -210,6 +226,35 @@ function QuickToggles() {
       >
         <AppText variant="caption" weight="bold" color={t.primary}>{isEn() ? 'ع' : 'EN'}</AppText>
       </PressableScale>
+    </Row>
+  );
+}
+
+/** تنبيه لطيف: فوائت للقضاء أو مقاطع حان وقت مراجعتها */
+function QadaHifzRow() {
+  const t = useTheme();
+  const { days, settings, today } = useStore();
+  const qada = pendingQada(days).length + PRAYER_KEYS.reduce((n, p) => n + (settings.qadaExtra[p] ?? 0), 0);
+  const due = (settings.hifz ?? []).filter(h => h.due <= today).length;
+  if (!qada && !due) return null;
+  return (
+    <Row gap={space.sm} style={{ marginTop: -space.md, marginBottom: space.xl }}>
+      {due ? (
+        <PressableScale onPress={() => router.push('/hifz')} style={{ flex: 1 }}>
+          <Card tone="primary" style={{ paddingVertical: space.sm }}>
+            <AppText variant="label" color={t.primary}>{tr(`مراجعة الحفظ: ${due}`, `Hifz review: ${due}`)}</AppText>
+            <AppText variant="caption">{tr('حان وقت مراجعتها', 'Due for review')}</AppText>
+          </Card>
+        </PressableScale>
+      ) : null}
+      {qada ? (
+        <PressableScale onPress={() => router.push('/qada')} style={{ flex: 1 }}>
+          <Card style={{ paddingVertical: space.sm }}>
+            <AppText variant="label">{tr(`قضاء: ${qada}`, `Make-up: ${qada}`)}</AppText>
+            <AppText variant="caption">{tr('خطوة خطوة', 'Step by step')}</AppText>
+          </Card>
+        </PressableScale>
+      ) : null}
     </Row>
   );
 }

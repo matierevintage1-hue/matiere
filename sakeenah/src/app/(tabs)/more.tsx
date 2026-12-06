@@ -14,6 +14,9 @@ export default function MoreScreen() {
           <NavRow icon="mosque" title={tr('المساجد القريبة', 'Nearby mosques')} sub={tr('أقرب المساجد حولك مع الاتجاهات', 'Closest mosques around you, with directions')} onPress={() => router.push('/mosques')} />
           <NavRow icon="beads" title={tr('السبحة', 'Tasbeeh')} sub={tr('عدّاد تسبيح مع اهتزاز', 'Dhikr counter with haptics')} onPress={() => router.push('/tasbeeh')} />
           <NavRow icon="quran" title={tr('استكمال الورد', 'Continue your wird')} sub={tr('تابع وردك من حيث توقفت وتقدّم ختمتك', 'Pick up where you stopped and track your khatma')} onPress={() => router.push('/wird')} />
+          <NavRow icon="hand" title={tr('أدعية حسب الحال', 'Duas for every occasion')} sub={tr('السفر، الكرب، المطر، الاستخارة وغيرها', 'Travel, distress, rain, istikhara and more')} onPress={() => router.push('/duas')} />
+          <NavRow icon="book" title={tr('الحفظ والمراجعة', 'Memorization & review')} sub={tr('احفظ مقاطعك وراجعها في وقتها', 'Memorize passages and review them on time')} onPress={() => router.push('/hifz')} />
+          <NavRow icon="check" title={tr('قضاء الفوائت', 'Make-up prayers')} sub={tr('تابع ما فاتك وأتمّه برفق', 'Track missed prayers and make them up gently')} onPress={() => router.push('/qada')} />
           <NavRow icon="star" title={tr('أسماء الله الحسنى', 'The 99 Names of Allah')} onPress={() => router.push('/names')} last />
         </Card>
       </Section>

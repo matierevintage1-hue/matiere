@@ -8,13 +8,17 @@ import { arabicDigits, arabicNumber, BISMILLAH, surah, surahMeaning, surahTitle,
 import { useStore } from '@/storage/store';
 import { useWird } from '@/lib/useWird';
 import { pageOf, pagesLabel } from '@/lib/wird';
+import { RECITERS, reciterName, useRecitation } from '@/lib/recitation';
 import { FONTS, radius, space, useTheme } from '@/theme';
 
 const CHUNK = 8; // آيات في كل فقرة
 
 export default function SurahReader() {
   const t = useTheme();
-  const params = useLocalSearchParams<{ id: string; ayah?: string }>();
+  const params = useLocalSearchParams<{ id: string; ayah?: string; hl?: string }>();
+  // مقطع الحفظ المظلّل: «من-إلى»
+  const [hlFrom, hlTo] = (params.hl ?? '').split('-').map(Number);
+  const inHl = (a: number) => !!hlFrom && a >= hlFrom && a <= (hlTo || hlFrom);
   const id = Math.min(114, Math.max(1, Number(params.id) || 1));
   const s = surah(id);
   const { settings, updateSettings } = useStore();
@@ -23,6 +27,14 @@ export default function SurahReader() {
   const startAyah = Number(params.ayah) || 0;
   const listRef = useRef<FlatList<number>>(null);
   const [scrolled, setScrolled] = useState(false);
+
+  const audio = useRecitation(id, s.verses.length, settings.reciter ?? RECITERS[0].id);
+  const playing = audio.current;
+  // متابعة الآية المتلوّة بالتمرير
+  useEffect(() => {
+    if (playing && playing > 0) listRef.current?.scrollToIndex({ index: Math.floor((playing - 1) / CHUNK), animated: true, viewPosition: 0.2 });
+  }, [playing]);
+  const startPlay = () => audio.playFrom(marked && marked < s.verses.length ? marked + 1 : startAyah || 1);
 
   const chunks = useMemo(() => Array.from({ length: Math.ceil(s.verses.length / CHUNK) }, (_, i) => i), [s]);
   // الفاتحة: البسملة هي الآية الأولى. التوبة: بلا بسملة.
@@ -57,6 +69,9 @@ export default function SurahReader() {
       contentStyle={{ paddingHorizontal: 0, paddingBottom: 0, paddingTop: 0 }}
       headerRight={
         <Row gap={6}>
+          <Pressable accessibilityLabel={tr('استماع', 'Listen')} onPress={() => (audio.current == null ? startPlay() : audio.toggle())} style={[styles.sizeBtn, { backgroundColor: t.primarySoft }]}>
+            <Icon name={audio.current != null && audio.playing ? 'pause' : 'play'} size={16} color={t.primary} />
+          </Pressable>
           <Pressable accessibilityLabel={tr('تصغير الخط', 'Smaller text')} onPress={() => setSize(-2)} style={[styles.sizeBtn, { backgroundColor: t.surfaceAlt }]}>
             <AppText variant="caption" weight="bold">{tr('ع-', 'A-')}</AppText>
           </Pressable>
@@ -86,8 +101,8 @@ export default function SurahReader() {
             </View>
             <AppText variant="caption" style={{ marginTop: space.sm }}>
               {isEn()
-                ? `${surahMeaning(id)} · ${s.type === 'meccan' ? 'Meccan' : 'Medinan'} · ${s.total_verses} verses · Tap the last verse you read to log your wird`
-                : `${s.type === 'meccan' ? 'مكية' : 'مدنية'} · ${arabicNumber(s.total_verses)} آية · اضغط على آخر آية قرأتها ليُحسب وردك`}
+                ? `${surahMeaning(id)} · ${s.type === 'meccan' ? 'Meccan' : 'Medinan'} · ${s.total_verses} verses · Tap the last verse you read to log your wird · long-press a verse to listen`
+                : `${s.type === 'meccan' ? 'مكية' : 'مدنية'} · ${arabicNumber(s.total_verses)} آية · اضغط على آخر آية قرأتها ليُحسب وردك، واضغط مطولًا على آية لسماعها`}
             </AppText>
             {isEn() ? <AppText variant="caption" style={{ fontSize: 11 }}>Translation of meanings: Saheeh International</AppText> : null}
             {showBismillah ? (
@@ -98,7 +113,7 @@ export default function SurahReader() {
         renderItem={({ item: c }) => isEn() ? (
           <View>
             {s.verses.slice(c * CHUNK, c * CHUNK + CHUNK).map(v => (
-              <Pressable key={v.id} onPress={() => mark(v.id)} style={[styles.verse, { borderColor: t.border }, marked === v.id && { backgroundColor: t.sandSoft }]}>
+              <Pressable key={v.id} onPress={() => mark(v.id)} onLongPress={() => audio.playFrom(v.id)} style={[styles.verse, { borderColor: t.border }, inHl(v.id) && { backgroundColor: t.primarySoft }, marked === v.id && { backgroundColor: t.sandSoft }, playing === v.id && { backgroundColor: t.primarySoft }]}>
                 <Text style={{ fontFamily: FONTS.quran, fontSize: size, lineHeight: size * 2, color: t.text, textAlign: 'right', writingDirection: 'rtl' }}>
                   {v.text}
                   <Text style={{ color: t.sand }}>{` ﴿${arabicDigits(v.id)}﴾`}</Text>
@@ -114,7 +129,7 @@ export default function SurahReader() {
         ) : (
           <Text style={{ fontFamily: FONTS.quran, fontSize: size, lineHeight: size * 2.1, color: t.text, textAlign: 'justify', writingDirection: 'rtl' }}>
             {s.verses.slice(c * CHUNK, c * CHUNK + CHUNK).map(v => (
-              <Text key={v.id} onPress={() => mark(v.id)} style={marked === v.id ? { backgroundColor: t.sandSoft } : undefined} suppressHighlighting>
+              <Text key={v.id} onPress={() => mark(v.id)} onLongPress={() => audio.playFrom(v.id)} style={playing === v.id ? { backgroundColor: t.primarySoft } : marked === v.id ? { backgroundColor: t.sandSoft } : inHl(v.id) ? { backgroundColor: t.primarySoft } : undefined} suppressHighlighting>
                 {v.text}
                 {targetHere === v.id ? <Text style={{ color: t.primary, fontFamily: FONTS.bold, fontSize: size * 0.5 }}>{tr(' ◂ نهاية الورد ', ' ◂ end of wird ')}</Text> : null}
                 <Text style={{ color: t.sand }}>{` ﴿${arabicDigits(v.id)}﴾ `}</Text>
@@ -129,8 +144,25 @@ export default function SurahReader() {
           </Row>
         }
       />
-      {toast || marked ? (
-        <View pointerEvents="none" style={[styles.badge, { backgroundColor: toast ? t.primary : t.surface, borderColor: toast ? t.primary : t.border }]}>
+      {audio.current != null ? (
+        <View style={[styles.player, { backgroundColor: t.surface, borderColor: t.border }]}>
+          <Pressable onPress={audio.toggle} accessibilityLabel={audio.playing ? tr('إيقاف مؤقت', 'Pause') : tr('تشغيل', 'Play')} style={[styles.playBtn, { backgroundColor: t.primary }]}>
+            <Icon name={audio.playing ? 'pause' : 'play'} size={18} color={t.onPrimary} />
+          </Pressable>
+          <View style={{ flex: 1 }}>
+            <AppText variant="label" numberOfLines={1}>
+              {audio.current === 0 ? tr('البسملة', 'Bismillah') : tr(`الآية ${arabicNumber(audio.current)}`, `Verse ${audio.current}`)}
+              {audio.buffering ? tr(' · جارٍ التحميل…', ' · loading…') : ''}
+            </AppText>
+            <AppText variant="caption" numberOfLines={1}>{audio.error ? tr('تعذّر التشغيل، تأكد من الإنترنت', 'Could not play — check your connection') : reciterName(settings.reciter ?? RECITERS[0].id)}</AppText>
+          </View>
+          <Pressable onPress={audio.stop} accessibilityLabel={tr('إيقاف', 'Stop')} hitSlop={8} style={[styles.playBtn, { backgroundColor: t.surfaceAlt }]}>
+            <Icon name="stop" size={16} color={t.text} />
+          </Pressable>
+        </View>
+      ) : null}
+      {toast || (marked && audio.current == null) ? (
+        <View pointerEvents="none" style={[styles.badge, audio.current != null && { bottom: 88 }, { backgroundColor: toast ? t.primary : t.surface, borderColor: toast ? t.primary : t.border }]}>
           <Icon name={toast ? 'check' : 'quran'} size={16} color={toast ? t.onPrimary : t.sand} />
           <AppText variant="caption" color={toast ? t.onPrimary : undefined}>
             {toast ??
@@ -149,5 +181,7 @@ const styles = StyleSheet.create({
   sizeBtn: { minWidth: 38, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
   frame: { borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: space.xl, paddingVertical: 2 },
   verse: { paddingVertical: space.md, borderBottomWidth: StyleSheet.hairlineWidth, borderRadius: radius.sm, paddingHorizontal: 4 },
+  player: { position: 'absolute', left: space.lg, right: space.lg, bottom: space.lg, flexDirection: 'row', alignItems: 'center', gap: space.md, padding: space.sm, borderRadius: radius.lg, borderWidth: StyleSheet.hairlineWidth, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 10, elevation: 3 },
+  playBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   badge: { position: 'absolute', bottom: space.lg, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: space.md, paddingVertical: 6, borderRadius: radius.pill, borderWidth: StyleSheet.hairlineWidth },
 });

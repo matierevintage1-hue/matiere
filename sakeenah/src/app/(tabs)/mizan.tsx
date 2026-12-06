@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { isEn, tr } from '@/i18n';
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { EvidenceText } from '@/components/EvidenceText';
 import { Icon } from '@/components/Icon';
 import { PrayerRow, STATUS_LABELS, statusColors } from '@/components/PrayerRow';
@@ -108,6 +108,13 @@ export default function MizanScreen() {
                 <PrayerRow key={p} prayer={p} status={day.prayers[p]} onChange={s => update(d => ({ prayers: s ? { ...d.prayers, [p]: s } : d.prayers }))} />
               ))}
             </View>
+          ) : null}
+          {PRAYER_KEYS.some(p => day.prayers[p] === 'missed') ? (
+            <Pressable onPress={() => router.push('/qada')} accessibilityRole="button" style={{ marginTop: space.sm }}>
+              <AppText variant="caption" color={t.primary}>
+                {tr('ما فات يُقضى — أُضيفت لقائمة القضاء ←', 'What was missed can be made up — added to your make-up list →')}
+              </AppText>
+            </Pressable>
           ) : null}
         </Card>
       </Section>

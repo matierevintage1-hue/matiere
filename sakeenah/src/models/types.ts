@@ -34,6 +34,14 @@ export interface DayLog {
   reviewedAt?: number;
   /** تقدّم عدّاد الأذكار لكل فئة: عدد المرات المقروءة لكل ذكر */
   adhkarProgress?: Partial<Record<DhikrCategory['id'], number[]>>;
+  /** صيام اليوم (رمضان أو نافلة) */
+  fasted?: boolean;
+  /** صلاة التراويح/القيام */
+  taraweeh?: boolean;
+  /** قراءة سورة الكهف (يوم الجمعة) */
+  kahf?: boolean;
+  /** صلوات فاتت في هذا اليوم ثم قُضيت */
+  qadaDone?: PrayerKey[];
 }
 
 export type CalcMethodId =
@@ -83,6 +91,40 @@ export interface Settings {
   khatmat?: number;
   tasbeeh: { phrase: number; target: number; count: number; total: number };
   haptics: boolean;
+  /** تنبيهات مواقيت الصلاة */
+  prayerAlerts: {
+    enabled: boolean;
+    prayers: Record<PrayerKey, boolean>;
+    /** تذكير قبل الصلاة بدقائق (0 = بدون) */
+    preMin: number;
+  };
+  /** رمضان: تلقائي حسب التقويم، أو تشغيل/إيقاف يدوي */
+  ramadanMode: 'auto' | 'on' | 'off';
+  /** تنبيه السحور قبل الفجر بدقائق (0 = بدون) */
+  suhoorMin: number;
+  /** تذكير ليلة صيام النوافل (الإثنين والخميس، الأيام البيض، عرفة، عاشوراء) */
+  fastingAlerts: boolean;
+  /** تذكير سورة الكهف يوم الجمعة */
+  kahfAlert: boolean;
+  /** فوائت قديمة يدخلها المستخدم يدويًا (قبل استخدام التطبيق) */
+  qadaExtra: Partial<Record<PrayerKey, number>>;
+  /** مقاطع الحفظ والمراجعة */
+  hifz: HifzItem[];
+  /** القارئ (مجلد everyayah.com) */
+  reciter: string;
+}
+
+export interface HifzItem {
+  id: string;
+  surah: number;
+  from: number;
+  to: number;
+  /** مستوى الإتقان: يحدد الفاصل حتى المراجعة القادمة */
+  level: number;
+  /** موعد المراجعة القادمة YYYY-MM-DD */
+  due: string;
+  added: string;
+  reviews: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -101,6 +143,14 @@ export const DEFAULT_SETTINGS: Settings = {
   quranFontSize: 26,
   tasbeeh: { phrase: 0, target: 33, count: 0, total: 0 },
   haptics: true,
+  prayerAlerts: { enabled: true, prayers: { fajr: true, dhuhr: true, asr: true, maghrib: true, isha: true }, preMin: 0 },
+  ramadanMode: 'auto',
+  suhoorMin: 45,
+  fastingAlerts: true,
+  kahfAlert: true,
+  qadaExtra: {},
+  hifz: [],
+  reciter: 'Alafasy_128kbps',
 };
 
 export function emptyDay(date: string): DayLog {

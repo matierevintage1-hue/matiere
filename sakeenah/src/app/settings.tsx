@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import { isEn, tr } from '@/i18n';
 import { Alert, Platform, Pressable, StyleSheet, View } from 'react-native';
@@ -8,11 +9,12 @@ import { INTENTIONS } from '@/content';
 import { CITIES, placeLabel } from '@/content/cities';
 import { shareBackup } from '@/lib/backup';
 import { locateMe } from '@/lib/location';
+import { RECITERS, reciterName } from '@/lib/recitation';
 import { formatMinuteOfDay, formatTime } from '@/lib/dates';
 import { useTodayPrayerTimes } from '@/lib/hooks';
 import { ensurePermission, notificationsSupported } from '@/lib/notifications';
 import { CALC_METHODS, PRAYER_NAMES } from '@/lib/prayerTimes';
-import { PRAYER_KEYS, type IntentionId, type ThemePref } from '@/models/types';
+import { PRAYER_KEYS, type IntentionId, type Settings, type ThemePref } from '@/models/types';
 import { useStore } from '@/storage/store';
 import { radius, space, useTheme } from '@/theme';
 
@@ -166,6 +168,55 @@ export default function SettingsScreen() {
           ) : null}
 
           <ToggleRow
+            title={tr('تنبيه دخول وقت الصلاة', 'Prayer time alerts')}
+            sub={tr('تنبيه بصوت عند كل أذان', 'An alert with sound at each prayer time')}
+            value={settings.prayerAlerts.enabled}
+            onChange={v => updateSettings({ prayerAlerts: { ...settings.prayerAlerts, enabled: v } })}
+          />
+          {settings.prayerAlerts.enabled ? (
+            <>
+              <Row gap={6} style={{ flexWrap: 'wrap' }}>
+                {PRAYER_KEYS.map(p => {
+                  const on = settings.prayerAlerts.prayers[p];
+                  return (
+                    <Pressable
+                      key={p}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: on }}
+                      onPress={() => updateSettings({ prayerAlerts: { ...settings.prayerAlerts, prayers: { ...settings.prayerAlerts.prayers, [p]: !on } } })}
+                      style={[styles.city, { borderColor: on ? t.primary : t.border, backgroundColor: on ? t.primarySoft : 'transparent' }]}
+                    >
+                      <AppText variant="caption" color={on ? t.primary : t.muted}>{PRAYER_NAMES[p]}</AppText>
+                    </Pressable>
+                  );
+                })}
+              </Row>
+              <AppText variant="caption">{tr('تذكير قبل الصلاة', 'Reminder before prayer')}</AppText>
+              <Segmented
+                options={[0, 5, 10, 15, 30].map(m => ({ value: String(m), label: m ? tr(`${m} د`, `${m} min`) : tr('بدون', 'Off') }))}
+                value={String(settings.prayerAlerts.preMin)}
+                onChange={v => updateSettings({ prayerAlerts: { ...settings.prayerAlerts, preMin: Number(v) } })}
+              />
+            </>
+          ) : null}
+
+          <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: t.border }} />
+
+          <ToggleRow
+            title={tr('تذكير صيام النوافل', 'Voluntary fasting reminders')}
+            sub={tr('ليلة الإثنين والخميس والأيام البيض وعرفة وعاشوراء', 'The night before Mondays, Thursdays, the White Days, Arafah and Ashura')}
+            value={settings.fastingAlerts}
+            onChange={v => updateSettings({ fastingAlerts: v })}
+          />
+          <ToggleRow
+            title={tr('سورة الكهف يوم الجمعة', 'Surah Al-Kahf on Friday')}
+            value={settings.kahfAlert}
+            onChange={v => updateSettings({ kahfAlert: v })}
+          />
+
+          <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: t.border }} />
+
+          <ToggleRow
             title={tr('تنبيه النية', 'Intention reminder')}
             sub={tr(`«وش نيتك اليوم؟» بعد الفجر بـ ${settings.niyyahOffsetMin} دقيقة`, `“What is your intention today?” ${settings.niyyahOffsetMin} min after Fajr`)}
             value={settings.niyyahEnabled}
@@ -203,6 +254,43 @@ export default function SettingsScreen() {
               )}
             </>
           ) : null}
+        </Card>
+      </Section>
+
+      {/* التلاوة */}
+      <Section title={tr('القارئ', 'Reciter')}>
+        <Card style={{ gap: space.sm }}>
+          <Row gap={6} style={{ flexWrap: 'wrap' }}>
+            {RECITERS.map(r => {
+              const on = (settings.reciter ?? RECITERS[0].id) === r.id;
+              return (
+                <Pressable key={r.id} accessibilityRole="radio" accessibilityState={{ selected: on }} onPress={() => updateSettings({ reciter: r.id })}
+                  style={[styles.city, { borderColor: on ? t.primary : t.border, backgroundColor: on ? t.primarySoft : 'transparent' }]}>
+                  <AppText variant="caption" color={on ? t.primary : t.text}>{reciterName(r.id)}</AppText>
+                </Pressable>
+              );
+            })}
+          </Row>
+          <AppText variant="caption">{tr('التلاوة تُبث من everyayah.com وتحتاج إنترنت. لا يُرسل إليه إلا رقم الآية المطلوبة.', 'Recitation streams from everyayah.com and needs internet. Only the requested verse number is sent.')}</AppText>
+        </Card>
+      </Section>
+
+      {/* رمضان */}
+      <Section title={tr('رمضان', 'Ramadan')}>
+        <Card style={{ gap: space.md }}>
+          <AppText variant="caption">{tr('يبدأ وضع رمضان تلقائيًا حسب تقويم أم القرى. غيّره يدويًا إذا اختلفت رؤية الهلال في بلدك.', 'Ramadan mode starts automatically by the Umm Al-Qura calendar. Change it manually if moon sighting differs where you live.')}</AppText>
+          <Segmented
+            options={[{ value: 'auto', label: tr('تلقائي', 'Auto') }, { value: 'on', label: tr('تشغيل', 'On') }, { value: 'off', label: tr('إيقاف', 'Off') }]}
+            value={settings.ramadanMode}
+            onChange={v => updateSettings({ ramadanMode: v as Settings['ramadanMode'] })}
+          />
+          <Row style={{ justifyContent: 'space-between' }}>
+            <View style={{ flex: 1 }}>
+              <AppText variant="label">{tr('تنبيه السحور', 'Suhoor alert')}</AppText>
+              <AppText variant="caption">{settings.suhoorMin ? tr(`قبل الفجر بـ ${settings.suhoorMin} دقيقة`, `${settings.suhoorMin} min before Fajr`) : tr('متوقف', 'Off')}</AppText>
+            </View>
+            <Stepper value={settings.suhoorMin} min={0} max={120} onChange={v => updateSettings({ suhoorMin: v })} />
+          </Row>
         </Card>
       </Section>
 
@@ -263,6 +351,7 @@ export default function SettingsScreen() {
           <AppText variant="caption">{tr('كل بيانات عبادتك محفوظة على هذا الجهاز فقط. لا حسابات، ولا خوادم، ولا تتبّع.', 'All your worship data stays on this device only. No accounts, no servers, no tracking.')}</AppText>
           <Button kind="soft" title={tr('تصدير البيانات (JSON)', 'Export data (JSON)')} onPress={() => shareBackup(exportData())} />
           <Button kind="ghost" title={tr('حذف كل البيانات', 'Delete all data')} onPress={onDelete} />
+          <Button kind="ghost" title={tr('سياسة الخصوصية', 'Privacy policy')} onPress={() => router.push('/privacy')} />
         </Card>
       </Section>
 

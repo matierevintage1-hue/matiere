@@ -73,3 +73,23 @@ export function hijriMonth(d: Date): number | null {
     return null;
   }
 }
+
+/** التاريخ الهجري (أم القرى) كأرقام: يوم/شهر/سنة */
+export function hijriParts(d: Date): { day: number; month: number; year: number } | null {
+  try {
+    const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric', year: 'numeric' }).formatToParts(d);
+    const get = (t: string) => Number(parts.find(p => p.type === t)?.value.replace(/\D/g, ''));
+    const r = { day: get('day'), month: get('month'), year: get('year') };
+    return r.day && r.month ? r : null;
+  } catch {
+    return null;
+  }
+}
+
+/** مدة قصيرة: «٣ س ١٠ د» / «3h 10m» */
+export function durationText(ms: number): string {
+  const m = Math.max(0, Math.round(ms / 60_000));
+  if (m < 60) return tr(`${m} د`, `${m} min`);
+  const h = Math.floor(m / 60);
+  return m % 60 ? tr(`${h} س ${m % 60} د`, `${h}h ${m % 60}m`) : tr(`${h} س`, `${h}h`);
+}

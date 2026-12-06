@@ -36,12 +36,16 @@ const PATHS: Record<string, string[]> = {
   star: ['M12 2.5l2.6 6.3 6.9.6-5.2 4.5 1.6 6.7L12 17l-5.9 3.6 1.6-6.7L2.5 9.4l6.9-.6z'],
   bed: ['M3 18V7', 'M3 14h18v4', 'M21 14v-2a3 3 0 00-3-3h-7v5', 'M7 11.5a1.5 1.5 0 100 .1'],
   sunrise: ['M5 18a7 7 0 0114 0', 'M2 18h20', 'M12 3v5', 'M9 6l3-3 3 3', 'M4.9 11.9l1.4 1.4', 'M19.1 11.9l-1.4 1.4'],
+  play: ['M8 5.5v13l10-6.5z'],
+  pause: ['M8 5v14', 'M16 5v14'],
+  stop: ['M7 7h10v10H7z'],
   more: ['M5 12h.01', 'M12 12h.01', 'M19 12h.01'],
+  clock: ['M12 3a9 9 0 100 18 9 9 0 000-18z', 'M12 7v5l3 2'],
   widget: ['M4 4h7v7H4z', 'M13 4h7v7h-7z', 'M4 13h7v7H4z', 'M13 13h7v7h-7z'],
 
 };
 
-export function Icon({ name, size = 22, color, strokeWidth = 1.7 }: { name: string; size?: number; color?: string; strokeWidth?: number }) {
+export function Icon({ name, size = 22, color, strokeWidth = 2 }: { name: string; size?: number; color?: string; strokeWidth?: number }) {
   const t = useTheme();
   const c = color ?? t.text;
   const paths = PATHS[name] ?? PATHS.sparkle;

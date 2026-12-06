@@ -18,47 +18,73 @@ export interface Palette {
   /** للحالات «الضعيفة» — لون هادئ، ليس أحمر */
   gentle: string;
   gentleSoft: string;
+  /** ألوان مبهجة لكل قسم (بدون أحمر) */
+  accent: Record<Accent, string>;
+  accentSoft: Record<Accent, string>;
+  /** تدرّج البطاقة الرئيسية */
+  hero: [string, string];
+  shadow: string;
 }
 
-// أخضر مشرق مع تدرجات المريمية (sage). لا أحمر في أي مكان.
+export type Accent = 'green' | 'mint' | 'sky' | 'indigo' | 'violet' | 'pink' | 'sun' | 'orange' | 'teal';
+
+// أخضر مشرق مع ألوان مبهجة — بأسلوب نظيف (Apple/Uber). لا أحمر في أي مكان.
 const light: Palette = {
   scheme: 'light',
-  bg: '#F3F6EF',
+  bg: '#F4F6F3',
   surface: '#FFFFFF',
-  surfaceAlt: '#E7EEE1',
-  border: '#D8E2D0',
-  text: '#1E2B22',
-  muted: '#6E7F72',
-  primary: '#169B54',
-  primarySoft: '#DCF0E1',
+  surfaceAlt: '#ECF0EA',
+  border: '#E3E8E0',
+  text: '#0D1A12',
+  muted: '#6A776E',
+  primary: '#0FA958',
+  primarySoft: '#DDF5E7',
   onPrimary: '#FFFFFF',
-  sand: '#6B8A61',
-  sandSoft: '#E6EEDF',
+  sand: '#5E8A55',
+  sandSoft: '#E8F1E2',
   gentle: '#8A8F9C',
   gentleSoft: '#ECEDF0',
+  accent: { green: '#0FA958', mint: '#10B9A0', sky: '#2E8CF0', indigo: '#5B6CF0', violet: '#9B5DE5', pink: '#EC5FA8', sun: '#F5A300', orange: '#FF8A3D', teal: '#0BA5C4' },
+  accentSoft: { green: '#DDF5E7', mint: '#D9F6F0', sky: '#DEEDFD', indigo: '#E4E7FD', violet: '#EFE5FB', pink: '#FCE4F0', sun: '#FFF1CC', orange: '#FFE8D8', teal: '#D8F2F8' },
+  hero: ['#12C26A', '#0A8F6C'],
+  shadow: '#0D1A12',
 };
 
 const dark: Palette = {
   scheme: 'dark',
-  bg: '#0F1712',
-  surface: '#17221B',
-  surfaceAlt: '#1E2C23',
-  border: '#283A2E',
-  text: '#E9F0E6',
-  muted: '#93A595',
-  primary: '#4ADE80',
-  primarySoft: '#1C3A27',
-  onPrimary: '#08210F',
-  sand: '#A9BFA0',
-  sandSoft: '#26332A',
+  bg: '#000000',
+  surface: '#14181A',
+  surfaceAlt: '#1E2427',
+  border: '#262E31',
+  text: '#F2F5F1',
+  muted: '#8E9A93',
+  primary: '#34E089',
+  primarySoft: '#123222',
+  onPrimary: '#04210F',
+  sand: '#A9C79E',
+  sandSoft: '#1E2A22',
   gentle: '#A3A8B4',
-  gentleSoft: '#2A2D33',
+  gentleSoft: '#24272D',
+  accent: { green: '#34E089', mint: '#3EE0C5', sky: '#5AAEFF', indigo: '#8C98FF', violet: '#B98CF5', pink: '#F58CC4', sun: '#FFC53D', orange: '#FFA166', teal: '#3CC8E6' },
+  accentSoft: { green: '#123222', mint: '#0F302B', sky: '#132A42', indigo: '#1D2247', violet: '#2A1C3F', pink: '#3A1A2D', sun: '#3A2C08', orange: '#3A2412', teal: '#0E2E37' },
+  hero: ['#0E7A4A', '#0B5A52'],
+  shadow: '#000000',
 };
 
+/** لون مبهج ثابت لكل أيقونة/قسم */
+export const ICON_ACCENT: Record<string, Accent> = {
+  today: 'green', compass: 'sky', mosque: 'teal', beads: 'violet', quran: 'green', book: 'indigo', hand: 'pink',
+  check: 'mint', star: 'sun', chart: 'indigo', widget: 'orange', settings: 'teal', sun: 'sun', moon: 'indigo',
+  scale: 'violet', leaf: 'green', location: 'sky', bell: 'orange', heart: 'pink', sparkle: 'sun', play: 'green',
+};
+export const accentOf = (icon: string): Accent => ICON_ACCENT[icon] ?? 'green';
+
 export const FONTS = {
-  regular: 'IBMPlexSansArabic_400Regular',
-  medium: 'IBMPlexSansArabic_500Medium',
-  bold: 'IBMPlexSansArabic_700Bold',
+  regular: 'Rubik_400Regular',
+  medium: 'Rubik_500Medium',
+  bold: 'Rubik_700Bold',
+  display: 'BalooBhaijaan2_700Bold',
+  displayHeavy: 'BalooBhaijaan2_800ExtraBold',
   quran: 'ScheherazadeNew_400Regular',
 };
 
@@ -76,4 +102,10 @@ export function ThemeProvider({ pref, children }: { pref: ThemePref; children: R
 export const useTheme = () => useContext(ThemeContext);
 
 export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 10, md: 14, lg: 20, pill: 999 };
+export const radius = { sm: 12, md: 16, lg: 24, pill: 999 };
+
+/** ظل ناعم بأسلوب iOS */
+export const softShadow = (t: Palette, depth = 1) =>
+  t.scheme === 'dark'
+    ? {}
+    : { shadowColor: t.shadow, shadowOpacity: 0.06 * depth, shadowRadius: 14 * depth, shadowOffset: { width: 0, height: 4 * depth }, elevation: 2 * depth };
