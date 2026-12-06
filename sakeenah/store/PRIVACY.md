@@ -27,7 +27,7 @@
 لا نجمع أي بيانات من أي مستخدم، بمن فيهم الأطفال.
 
 ## التواصل
-لأي سؤال عن الخصوصية: [ضع بريد التواصل هنا]
+لأي سؤال عن الخصوصية، تواصل معنا عبر بيانات المطوّر الظاهرة في صفحة التطبيق على App Store أو Google Play.
 
 ---
 
@@ -60,4 +60,4 @@ Notifications are scheduled locally on your device. Widgets read a small summary
 We collect no data from any user, including children.
 
 ## Contact
-For privacy questions: [add a contact email here]
+For privacy questions, reach us through the developer contact details on the app's App Store or Google Play page.

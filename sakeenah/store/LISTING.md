@@ -7,7 +7,7 @@
 | التصنيف العمري / Age rating | 4+ / Everyone |
 | الخصوصية في App Store | **Data Not Collected** |
 | Google Play Data safety | No data collected, no data shared |
-| رابط سياسة الخصوصية | انشر `store/PRIVACY.md` على رابط عام (مثل GitHub Pages) وضعه في المتجرين |
+| رابط سياسة الخصوصية | https://claude.ai/artifact/QKkLpXMEgy9P7ydyJPJ7bG (اجعله عامًا من زر المشاركة) |
 
 ## العربية
 
@@ -55,6 +55,12 @@ Privacy first: no accounts, no servers, no tracking. Your data stays on your dev
 
 ## لقطات الشاشة / Screenshots
 في مجلد `store/screenshots/` (1290×2796، مناسبة لـ iPhone 6.7"/6.9"). الصق في Google Play نفس الصور.
+
+## Google Play: خدمة التشغيل في الخلفية
+التطبيق يشغّل التلاوة والشاشة مقفلة، فيطلب Play Console نموذج «Foreground service permissions»:
+- النوع: **Media playback**.
+- الوصف: «تشغيل تلاوة القرآن الكريم صوتيًا ويستمر عند قفل الشاشة بطلب من المستخدم».
+- فيديو قصير (رابط YouTube غير مدرج): افتح سورة ← اضغط تشغيل ← اقفل الشاشة والتلاوة مستمرة ← أوقفها من شاشة القفل.
 
 ## قبل الرفع / Before submitting
 1. ضع `ios.appleTeamId` في app.json (مطلوب للودجت).
