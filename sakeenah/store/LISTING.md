@@ -7,7 +7,7 @@
 | التصنيف العمري / Age rating | 4+ / Everyone |
 | الخصوصية في App Store | **Data Not Collected** |
 | Google Play Data safety | No data collected, no data shared |
-| رابط سياسة الخصوصية | https://claude.ai/artifact/QKkLpXMEgy9P7ydyJPJ7bG (اجعله عامًا من زر المشاركة) |
+| رابط سياسة الخصوصية | https://claude.ai/artifact/UFzUoXRYZMhSSrX9CFZcoa (اجعله عامًا من زر المشاركة) |
 
 ## العربية
 
