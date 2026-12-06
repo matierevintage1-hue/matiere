@@ -11,10 +11,10 @@ export default function TabsLayout() {
   const t = useTheme();
   const insets = useSafeAreaInsets();
   const icon = (name: string) => ({ color, focused }: { color: unknown; focused: boolean }) => (
-    <Icon name={name} color={typeof color === 'string' ? color : undefined} size={24} strokeWidth={focused ? 2.4 : 1.8} />
+    <Icon name={name} color={typeof color === 'string' ? color : undefined} size={24} strokeWidth={focused ? 2.2 : 1.7} />
   );
   const label = (text: string) => ({ color }: { color: unknown }) => (
-    <AppText variant="caption" weight="bold" color={typeof color === 'string' ? color : undefined} style={{ fontSize: 11.5, lineHeight: 20, marginTop: 2 }}>
+    <AppText variant="caption" weight="medium" color={typeof color === 'string' ? color : undefined} style={{ fontSize: 11.5, lineHeight: 20, marginTop: 2 }}>
       {text}
     </AppText>
   );
@@ -22,9 +22,9 @@ export default function TabsLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: t.text,
+        tabBarActiveTintColor: t.primary,
         tabBarInactiveTintColor: t.muted,
-        tabBarStyle: { backgroundColor: t.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, height: 64 + insets.bottom, paddingTop: 6, paddingBottom: insets.bottom + 6 },
+        tabBarStyle: { backgroundColor: t.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, height: 70 + insets.bottom, paddingTop: 8, paddingBottom: insets.bottom + 6 },
         sceneStyle: { backgroundColor: t.bg },
       }}
     >

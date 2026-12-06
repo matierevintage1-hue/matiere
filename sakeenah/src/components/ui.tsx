@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { FONTS, radius, space, useTheme } from '@/theme';
+import { FONTS, radius, space, useTheme, WEIGHTS } from '@/theme';
 import { Icon } from './Icon';
 import { isEn, tr } from '@/i18n';
 
@@ -36,7 +36,7 @@ export function AppText({
     <Text
       {...rest}
       style={[
-        { color: color ?? (variant === 'caption' ? t.muted : t.text), fontFamily: FONTS[weight ?? v.weight], fontSize: v.size, lineHeight: v.line, writingDirection: isEn() ? 'ltr' : 'rtl' },
+        { color: color ?? (variant === 'caption' ? t.muted : t.text), fontFamily: FONTS[weight ?? v.weight], fontWeight: WEIGHTS[weight ?? v.weight], fontSize: v.size, lineHeight: v.line, writingDirection: isEn() ? 'ltr' : 'rtl' },
         center && { textAlign: 'center' },
         style,
       ]}
@@ -45,12 +45,12 @@ export function AppText({
 }
 
 const VARIANTS: Record<Variant, { size: number; line: number; weight: keyof typeof FONTS }> = {
-  title: { size: 34, line: 48, weight: 'displayHeavy' },
-  heading: { size: 18, line: 26, weight: 'display' },
-  body: { size: 16, line: 25, weight: 'regular' },
-  label: { size: 15.5, line: 22, weight: 'medium' },
-  caption: { size: 13, line: 19, weight: 'regular' },
-  quote: { size: 17, line: 29, weight: 'medium' },
+  title: { size: 30, line: 42, weight: 'displayHeavy' },
+  heading: { size: 18, line: 28, weight: 'display' },
+  body: { size: 16, line: 28, weight: 'regular' },
+  label: { size: 16, line: 24, weight: 'medium' },
+  caption: { size: 13.5, line: 21, weight: 'regular' },
+  quote: { size: 17, line: 30, weight: 'medium' },
 };
 
 /* ---------- حاويات ---------- */
@@ -88,7 +88,7 @@ export function Screen({
           </View>
         </Pressable>
       ) : null}
-      <AppText variant="title" style={{ flex: 1, fontSize: 26, lineHeight: 38 }} numberOfLines={1}>{title}</AppText>
+      <AppText variant="heading" style={{ flex: 1, fontSize: 20, lineHeight: 30 }} numberOfLines={1}>{title}</AppText>
       {headerRight}
     </View>
   ) : null;
@@ -117,12 +117,12 @@ export function NavRow({ icon, title, sub, onPress, last }: { icon: string; titl
     <PressableScale
       onPress={onPress}
       accessibilityRole="button"
-      style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.md, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderColor: t.border }}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, paddingVertical: space.lg, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderColor: t.border }}
     >
       <View style={styles.navIcon}>
-        <Icon name={icon} color={t.text} size={22} />
+        <Icon name={icon} color={t.primary} size={22} />
       </View>
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1, gap: 2 }}>
         <AppText variant="label">{title}</AppText>
         {sub ? <AppText variant="caption">{sub}</AppText> : null}
       </View>
@@ -139,7 +139,7 @@ export function Card({ children, style, tone = 'surface' }: { children: React.Re
 
 export function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <View style={{ marginBottom: space.xl }}>
+    <View style={{ marginBottom: space.xxl }}>
       <View style={styles.sectionHead}>
         <AppText variant="heading" style={{ flex: 1 }}>{title}</AppText>
         {action}
@@ -199,16 +199,16 @@ export function ToggleTile({ label, sub, icon, on, onPress }: { label: string; s
       onPress={onPress}
       accessibilityRole="checkbox"
       accessibilityState={{ checked: on }}
-      style={[styles.tile, { backgroundColor: on ? t.primary : t.surface }]}
+      style={[styles.tile, { backgroundColor: on ? t.primarySoft : t.surface }]}
     >
       <Row style={{ justifyContent: 'space-between', alignSelf: 'stretch' }}>
-        <Icon name={icon} color={on ? t.onPrimary : t.text} size={24} />
-        <View style={[styles.check, { backgroundColor: on ? t.onPrimary : 'transparent', borderColor: on ? t.onPrimary : t.muted }]}>
-          {on ? <Icon name="check" size={14} color={t.primary} strokeWidth={2.6} /> : null}
+        <Icon name={icon} color={on ? t.primary : t.muted} size={24} />
+        <View style={[styles.check, { backgroundColor: on ? t.primary : 'transparent', borderColor: on ? t.primary : t.border }]}>
+          {on ? <Icon name="check" size={14} color={t.onPrimary} strokeWidth={2.4} /> : null}
         </View>
       </Row>
-      <AppText variant="label" weight="bold" color={on ? t.onPrimary : t.text} style={{ marginTop: space.lg }}>{label}</AppText>
-      {sub ? <AppText variant="caption" color={on ? t.onPrimary : t.muted}>{sub}</AppText> : null}
+      <AppText variant="label" color={on ? t.primary : t.text} style={{ marginTop: space.xl }}>{label}</AppText>
+      {sub ? <AppText variant="caption">{sub}</AppText> : null}
     </PressableScale>
   );
 }
@@ -245,7 +245,7 @@ export function Input(props: TextInputProps) {
       {...props}
       style={[
         styles.input,
-        { backgroundColor: t.surfaceAlt, borderColor: 'transparent', color: t.text, fontFamily: FONTS.regular, textAlign: isEn() ? 'left' : 'right', writingDirection: isEn() ? 'ltr' : 'rtl' },
+        { backgroundColor: t.surface, borderColor: t.border, color: t.text, fontFamily: FONTS.regular, textAlign: isEn() ? 'left' : 'right', writingDirection: isEn() ? 'ltr' : 'rtl' },
         props.style,
       ]}
     />
@@ -264,9 +264,9 @@ export function Segmented<T extends string>({ options, value, onChange }: { opti
             onPress={() => onChange(o.value)}
             accessibilityRole="button"
             accessibilityState={{ selected: on }}
-            style={[styles.segmentItem, on && { backgroundColor: t.text }]}
+            style={[styles.segmentItem, on && { backgroundColor: t.bg }]}
           >
-            <AppText variant="caption" weight={on ? 'bold' : 'medium'} color={on ? t.bg : t.muted}>
+            <AppText variant="caption" weight={on ? 'bold' : 'regular'} color={on ? t.primary : t.muted}>
               {o.label}
             </AppText>
           </Pressable>
@@ -282,18 +282,18 @@ export function Divider() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.sm },
-  backBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+  header: { flexDirection: 'row', alignItems: 'center', gap: space.md, paddingHorizontal: space.lg, paddingBottom: space.md },
+  backBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   navIcon: { width: 28, alignItems: 'center', justifyContent: 'center' },
   card: { borderRadius: radius.lg, padding: space.lg },
-  sectionHead: { flexDirection: 'row', alignItems: 'center', marginBottom: space.sm, paddingHorizontal: 2 },
-  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, paddingVertical: 15, paddingHorizontal: space.xl, borderRadius: radius.md },
-  tile: { flex: 1, borderRadius: radius.lg, padding: space.md, alignItems: 'flex-start' },
+  sectionHead: { flexDirection: 'row', alignItems: 'center', marginBottom: space.md, paddingHorizontal: 4 },
+  button: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: space.sm, paddingVertical: 16, paddingHorizontal: space.xl, borderRadius: radius.md },
+  tile: { flex: 1, borderRadius: radius.lg, padding: space.lg, alignItems: 'flex-start' },
   check: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   stepBtn: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, paddingVertical: 12, fontSize: 16, minHeight: 50 },
-  segment: { flexDirection: 'row', borderRadius: radius.md, padding: 3 },
-  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: radius.sm + 1 },
+  input: { borderWidth: 1, borderRadius: radius.md, paddingHorizontal: space.md, paddingVertical: 14, fontSize: 16, minHeight: 52 },
+  segment: { flexDirection: 'row', borderRadius: radius.md, padding: 4 },
+  segmentItem: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: radius.sm },
 });
 
 /** أيقونة داخل مربع ملوّن (مثل إعدادات iOS) */
@@ -302,7 +302,7 @@ export function IconBadge({ name, size = 40, soft }: { name: string; size?: numb
   void soft;
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
-      <Icon name={name} size={size * 0.62} color={t.text} />
+      <Icon name={name} size={size * 0.62} color={t.primary} />
     </View>
   );
 }

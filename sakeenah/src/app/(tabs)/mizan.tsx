@@ -88,13 +88,13 @@ export default function MizanScreen() {
 
       {/* الصلوات */}
       <Section title={tr('الصلوات', 'Prayers')}>
-        <Card>
-          <Row gap={6} style={{ flexWrap: 'wrap' }}>
+        <Card style={{ padding: space.md }}>
+          <Row gap={5}>
             {PRAYER_KEYS.map(p => {
               const s = day.prayers[p];
               const c = s ? statusColors(s, t) : { bg: t.surfaceAlt, fg: t.muted };
               return (
-                <View key={p} style={{ flex: 1, minWidth: 58, alignItems: 'center', paddingVertical: 8, borderRadius: radius.sm, backgroundColor: c.bg }}>
+                <View key={p} style={{ flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: 10, borderRadius: radius.sm, backgroundColor: c.bg }}>
                   <AppText variant="caption" weight="medium" color={c.fg}>{PRAYER_NAMES[p]}</AppText>
                   <AppText variant="caption" color={c.fg} style={{ fontSize: 11 }}>{s ? STATUS_LABELS[s] : '—'}</AppText>
                 </View>

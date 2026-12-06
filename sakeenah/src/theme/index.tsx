@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useMemo } from 'react';
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 import type { ThemePref } from '@/models/types';
 
 export interface Palette {
@@ -32,53 +32,71 @@ export type Accent = 'green' | 'mint' | 'sky' | 'indigo' | 'violet' | 'pink' | '
 const light: Palette = {
   scheme: 'light',
   bg: '#FFFFFF',
-  surface: '#F3F5F2',
-  surfaceAlt: '#E8EBE6',
-  border: '#E4E7E2',
-  text: '#0F1410',
-  muted: '#687068',
-  primary: '#0A9E4F',
-  primarySoft: '#E2F5E9',
+  surface: '#F5F7F4',
+  surfaceAlt: '#ECEFEA',
+  border: '#E9ECE7',
+  text: '#1E2922',
+  muted: '#7B857D',
+  primary: '#1E9E5A',
+  primarySoft: '#EAF6EE',
   onPrimary: '#FFFFFF',
-  sand: '#4F7A47',
-  sandSoft: '#F3F5F2',
+  sand: '#5F8A57',
+  sandSoft: '#F5F7F4',
   gentle: '#8A8F9C',
-  gentleSoft: '#ECEDF0',
-  accent: { green: '#0A9E4F', mint: '#0A9E4F', sky: '#0A9E4F', indigo: '#0A9E4F', violet: '#0A9E4F', pink: '#0A9E4F', sun: '#E8A200', orange: '#E8A200', teal: '#0A9E4F' },
-  accentSoft: { green: '#E2F5E9', mint: '#E2F5E9', sky: '#E2F5E9', indigo: '#E2F5E9', violet: '#E2F5E9', pink: '#E2F5E9', sun: '#FFF3CF', orange: '#FFF3CF', teal: '#E2F5E9' },
-  hero: ['#0A9E4F', '#0A9E4F'],
-  shadow: '#0F1410',
+  gentleSoft: '#EEEFF2',
+  accent: { green: '#1E9E5A', mint: '#1E9E5A', sky: '#1E9E5A', indigo: '#1E9E5A', violet: '#1E9E5A', pink: '#1E9E5A', sun: '#E9B53C', orange: '#E9B53C', teal: '#1E9E5A' },
+  accentSoft: { green: '#EAF6EE', mint: '#EAF6EE', sky: '#EAF6EE', indigo: '#EAF6EE', violet: '#EAF6EE', pink: '#EAF6EE', sun: '#FBF1D9', orange: '#FBF1D9', teal: '#EAF6EE' },
+  hero: ['#EAF6EE', '#EAF6EE'],
+  shadow: '#1E2922',
 };
 
 const dark: Palette = {
   scheme: 'dark',
-  bg: '#000000',
-  surface: '#141714',
-  surfaceAlt: '#1F231F',
-  border: '#242824',
-  text: '#F3F6F2',
-  muted: '#8D978E',
-  primary: '#2BD47A',
-  primarySoft: '#0F2C1C',
-  onPrimary: '#03200F',
+  bg: '#101412',
+  surface: '#1A1F1C',
+  surfaceAlt: '#232925',
+  border: '#262C28',
+  text: '#E8EDE9',
+  muted: '#8F9A92',
+  primary: '#4CC985',
+  primarySoft: '#183324',
+  onPrimary: '#0B2415',
   sand: '#A9C79E',
-  sandSoft: '#141714',
+  sandSoft: '#1A1F1C',
   gentle: '#A3A8B4',
-  gentleSoft: '#24272D',
-  accent: { green: '#2BD47A', mint: '#2BD47A', sky: '#2BD47A', indigo: '#2BD47A', violet: '#2BD47A', pink: '#2BD47A', sun: '#FFC233', orange: '#FFC233', teal: '#2BD47A' },
-  accentSoft: { green: '#0F2C1C', mint: '#0F2C1C', sky: '#0F2C1C', indigo: '#0F2C1C', violet: '#0F2C1C', pink: '#0F2C1C', sun: '#33280A', orange: '#33280A', teal: '#0F2C1C' },
-  hero: ['#0B7F43', '#0B7F43'],
+  gentleSoft: '#262A30',
+  accent: { green: '#4CC985', mint: '#4CC985', sky: '#4CC985', indigo: '#4CC985', violet: '#4CC985', pink: '#4CC985', sun: '#F0C35A', orange: '#F0C35A', teal: '#4CC985' },
+  accentSoft: { green: '#183324', mint: '#183324', sky: '#183324', indigo: '#183324', violet: '#183324', pink: '#183324', sun: '#33290F', orange: '#33290F', teal: '#183324' },
+  hero: ['#183324', '#183324'],
   shadow: '#000000',
 };
 
+/** خط النظام: SF على آيفون، وخط أندرويد الافتراضي، وخط الجهاز في المتصفح */
+const SYSTEM = Platform.select<string | undefined>({
+  web: '-apple-system, BlinkMacSystemFont, "SF Arabic", "SF Pro Text", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif',
+  default: undefined,
+});
+
 export const FONTS = {
-  regular: 'Rubik_400Regular',
-  medium: 'Rubik_500Medium',
-  bold: 'Rubik_700Bold',
-  display: 'Rubik_700Bold',
-  displayHeavy: 'ReemKufi_700Bold',
+  regular: SYSTEM,
+  medium: SYSTEM,
+  bold: SYSTEM,
+  display: SYSTEM,
+  displayHeavy: SYSTEM,
   quran: 'ScheherazadeNew_400Regular',
 };
+
+export const WEIGHTS: Record<keyof typeof FONTS, '400' | '500' | '600' | '700'> = {
+  regular: '400',
+  medium: '500',
+  bold: '600',
+  display: '600',
+  displayHeavy: '700',
+  quran: '400',
+};
+
+/** نمط خط جاهز: { fontFamily, fontWeight } */
+export const font = (k: keyof typeof FONTS) => ({ fontFamily: FONTS[k], fontWeight: WEIGHTS[k] });
 
 const ThemeContext = createContext<Palette>(light);
 
@@ -93,6 +111,6 @@ export function ThemeProvider({ pref, children }: { pref: ThemePref; children: R
 
 export const useTheme = () => useContext(ThemeContext);
 
-export const space = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
-export const radius = { sm: 10, md: 14, lg: 18, pill: 999 };
+export const space = { xs: 4, sm: 8, md: 14, lg: 20, xl: 28, xxl: 40 };
+export const radius = { sm: 12, md: 16, lg: 22, pill: 999 };
 

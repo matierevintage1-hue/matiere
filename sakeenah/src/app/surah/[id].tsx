@@ -9,7 +9,7 @@ import { useStore } from '@/storage/store';
 import { useWird } from '@/lib/useWird';
 import { pageOf, pagesLabel } from '@/lib/wird';
 import { RECITERS, reciterName, useRecitation } from '@/lib/recitation';
-import { FONTS, radius, space, useTheme } from '@/theme';
+import { FONTS, radius, space, useTheme, font } from '@/theme';
 
 const CHUNK = 8; // آيات في كل فقرة
 
@@ -131,7 +131,7 @@ export default function SurahReader() {
             {s.verses.slice(c * CHUNK, c * CHUNK + CHUNK).map(v => (
               <Text key={v.id} onPress={() => mark(v.id)} onLongPress={() => audio.playFrom(v.id)} style={playing === v.id ? { backgroundColor: t.primarySoft } : marked === v.id ? { backgroundColor: t.sandSoft } : inHl(v.id) ? { backgroundColor: t.primarySoft } : undefined} suppressHighlighting>
                 {v.text}
-                {targetHere === v.id ? <Text style={{ color: t.primary, fontFamily: FONTS.bold, fontSize: size * 0.5 }}>{tr(' ◂ نهاية الورد ', ' ◂ end of wird ')}</Text> : null}
+                {targetHere === v.id ? <Text style={{ color: t.primary, ...font('bold'), fontSize: size * 0.5 }}>{tr(' ◂ نهاية الورد ', ' ◂ end of wird ')}</Text> : null}
                 <Text style={{ color: t.sand }}>{` ﴿${arabicDigits(v.id)}﴾ `}</Text>
               </Text>
             ))}

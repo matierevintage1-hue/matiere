@@ -147,11 +147,11 @@ export default function SettingsScreen() {
             />
           </View>
 
-          <Row style={{ justifyContent: 'space-between', flexWrap: 'wrap' }}>
+          <Row gap={2} style={{ justifyContent: 'space-between' }}>
             {PRAYER_KEYS.map(p => (
-              <View key={p} style={{ alignItems: 'center', minWidth: 56 }}>
+              <View key={p} style={{ alignItems: 'center', flex: 1, minWidth: 0 }}>
                 <AppText variant="caption">{PRAYER_NAMES[p]}</AppText>
-                <AppText variant="label" style={{ fontSize: 13.5 }}>{formatTime(times[p])}</AppText>
+                <AppText variant="label" style={{ fontSize: 13 }} numberOfLines={1}>{formatTime(times[p])}</AppText>
               </View>
             ))}
           </Row>

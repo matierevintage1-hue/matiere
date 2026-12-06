@@ -75,7 +75,7 @@ export default function QiblaScreen() {
               const x = MID + Math.sin(rad) * (MID - 52);
               const y = MID - Math.cos(rad) * (MID - 52) + 5;
               return (
-                <SvgText key={l} x={x} y={y} fill={a === 0 ? t.sand : t.muted} fontSize={14} fontFamily={FONTS.bold} textAnchor="middle" transform={`rotate(${-dialRotation} ${x} ${y - 5})`}>
+                <SvgText key={l} x={x} y={y} fill={a === 0 ? t.sand : t.muted} fontSize={14} fontFamily={FONTS.bold} fontWeight="600" textAnchor="middle" transform={`rotate(${-dialRotation} ${x} ${y - 5})`}>
                   {l}
                 </SvgText>
               );

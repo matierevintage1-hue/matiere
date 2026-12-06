@@ -31,7 +31,7 @@ export default function TodayScreen() {
   return (
     <Screen>
       {/* لوحة اليوم */}
-      <View style={{ marginHorizontal: -space.lg, marginTop: -(insets.top + space.lg), marginBottom: space.lg }}>
+      <View style={{ marginHorizontal: -space.lg, marginTop: -(insets.top + space.lg), marginBottom: space.xl }}>
         <DayBoard
           times={times}
           now={now}
@@ -39,8 +39,8 @@ export default function TodayScreen() {
           top={
             <Row style={{ justifyContent: 'space-between', paddingTop: insets.top + space.sm }}>
               <View style={{ flex: 1 }}>
-                <AppText variant="label" weight="bold" color="#FFFFFF">{hijriDate(now)}</AppText>
-                <AppText variant="caption" color="rgba(255,255,255,0.72)">
+                <AppText variant="label">{hijriDate(now)}</AppText>
+                <AppText variant="caption">
                   {gregorianDate(now)}
                   {settings.location?.label ? `، ${placeLabel(settings.location.label)}` : ''}
                 </AppText>
@@ -96,7 +96,7 @@ export default function TodayScreen() {
             key={x.href}
             onPress={() => router.push(x.href as never)}
             accessibilityRole="button"
-            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.md, borderRadius: radius.md, backgroundColor: t.surface }}
+            style={{ flex: 1, alignItems: 'center', gap: 4, paddingVertical: space.lg, borderRadius: radius.lg, backgroundColor: t.surface }}
           >
             <IconBadge name={x.icon} size={36} />
             <AppText variant="caption" weight="medium">{x.label}</AppText>
@@ -192,7 +192,7 @@ export default function TodayScreen() {
 function QuickToggles() {
   const t = useTheme();
   const { settings, updateSettings } = useStore();
-  const btn = { width: 36, height: 36, borderRadius: 18, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: 'rgba(255,255,255,0.18)' };
+  const btn = { width: 40, height: 40, borderRadius: 20, alignItems: 'center' as const, justifyContent: 'center' as const, backgroundColor: t.bg };
   return (
     <Row gap={6}>
       <PressableScale
@@ -201,7 +201,7 @@ function QuickToggles() {
         onPress={() => updateSettings({ theme: t.scheme === 'dark' ? 'light' : 'dark' })}
         style={btn}
       >
-        <Icon name={t.scheme === 'dark' ? 'sun' : 'moon'} size={18} color="#FFFFFF" />
+        <Icon name={t.scheme === 'dark' ? 'sun' : 'moon'} size={18} color={t.primary} />
       </PressableScale>
       <PressableScale
         accessibilityRole="button"
@@ -209,7 +209,7 @@ function QuickToggles() {
         onPress={() => updateSettings({ lang: settings.lang === 'en' ? 'ar' : 'en' })}
         style={btn}
       >
-        <AppText variant="caption" weight="bold" color="#FFFFFF">{isEn() ? 'ع' : 'EN'}</AppText>
+        <AppText variant="caption" weight="bold" color={t.primary}>{isEn() ? 'ع' : 'EN'}</AppText>
       </PressableScale>
     </Row>
   );

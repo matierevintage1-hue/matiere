@@ -6,7 +6,7 @@ import { AppText, Button, Row, Screen } from '@/components/ui';
 import { TASBEEH_PHRASES, tasbeehMeaning } from '@/content/adhkar';
 import { success, tap } from '@/lib/haptics';
 import { useStore } from '@/storage/store';
-import { FONTS, radius, space, useTheme } from '@/theme';
+import { FONTS, radius, space, useTheme, font } from '@/theme';
 
 const TARGETS = [33, 100, 0]; // 0 = بلا حد
 const SIZE = 260;
@@ -68,7 +68,7 @@ export default function TasbeehScreen() {
         </Svg>
         <View style={StyleSheet.absoluteFill} pointerEvents="none">
           <View style={styles.center}>
-            <AppText style={{ fontFamily: FONTS.bold, fontSize: 64, lineHeight: 80, color: t.primary }}>{tb.target > 0 ? inRound || (tb.count ? tb.target : 0) : tb.count}</AppText>
+            <AppText style={{ ...font('bold'), fontSize: 64, lineHeight: 80, color: t.primary }}>{tb.target > 0 ? inRound || (tb.count ? tb.target : 0) : tb.count}</AppText>
             <AppText variant="caption">{tb.target > 0 ? tr(`من ${tb.target}${rounds ? ` · ${rounds} دورة` : ''}`, `of ${tb.target}${rounds ? ` · ${rounds} rounds` : ''}`) : tr('بلا حد', 'No limit')}</AppText>
           </View>
         </View>

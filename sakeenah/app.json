@@ -88,10 +88,6 @@
       [
         "react-native-android-widget",
         {
-          "fonts": [
-            "./node_modules/@expo-google-fonts/rubik/400Regular/Rubik_400Regular.ttf",
-            "./node_modules/@expo-google-fonts/rubik/700Bold/Rubik_700Bold.ttf"
-          ],
           "widgets": [
             {
               "name": "Sakeenah",
